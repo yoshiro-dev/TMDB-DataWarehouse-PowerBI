@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "4bdf9b50d41148d97675",
   "position": {
-    "x": 0,
-    "y": 280.20986670127365,
-    "z": 7000,
-    "width": 1440.3470587144739,
-    "height": 317.79899516120065,
-    "tabOrder": 7000
+    "x": 345.75419942310953,
+    "y": 279.73078445789264,
+    "z": 5000,
+    "width": 1094.5987217917539,
+    "height": 317.95486680617614,
+    "tabOrder": 5000
   },
   "visual": {
     "visualType": "tableEx",
@@ -73,6 +73,23 @@
             }
           ]
         }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "dim_palabra_clave"
+                  }
+                },
+                "Property": "palabra_clave"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
       }
     }
   }

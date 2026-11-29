@@ -19,12 +19,12 @@
               {
                 "textRuns": [
                   {
-                    "value": "PÁGINA RESERVADA · VISUALIZADOR PENDIENTE",
+                    "value": " ",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "22pt",
-                      "color": "#F6C86B",
-                      "fontWeight": "bold"
+                      "color": "#f6c86b"
                     }
                   }
                 ]
