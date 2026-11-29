@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'12 · Votos totales / género'"
+                  "Value": "'12 Â· Votos totales / gÃ©nero'"
                 }
               }
             },

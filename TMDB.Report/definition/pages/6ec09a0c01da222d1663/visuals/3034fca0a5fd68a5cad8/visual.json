@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'01 · Presupuesto total / fecha de estreno'"
+                  "Value": "'01 Â· Presupuesto total / fecha de estreno'"
                 }
               }
             },

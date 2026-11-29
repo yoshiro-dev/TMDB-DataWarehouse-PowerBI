@@ -29,7 +29,7 @@
               "queryRef": "dim_pais.pais",
               "nativeQueryRef": "pais",
               "active": true,
-              "displayName": "País de producción"
+              "displayName": "PaÃ­s de producciÃ³n"
             }
           ]
         }
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'País de producción'"
+                  "Value": "'PaÃ­s de producciÃ³n'"
                 }
               }
             },

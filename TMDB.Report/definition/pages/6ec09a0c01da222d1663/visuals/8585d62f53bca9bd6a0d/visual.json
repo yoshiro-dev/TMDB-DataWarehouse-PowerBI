@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'56 · ROI promedio / palabra clave'"
+                  "Value": "'56 Â· ROI promedio / palabra clave'"
                 }
               }
             },

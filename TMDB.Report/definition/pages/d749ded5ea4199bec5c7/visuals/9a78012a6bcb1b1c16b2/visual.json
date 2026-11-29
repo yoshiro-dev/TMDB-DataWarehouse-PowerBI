@@ -29,7 +29,7 @@
               "queryRef": "dim_fecha.decada",
               "nativeQueryRef": "decada",
               "active": true,
-              "displayName": "Década de estreno"
+              "displayName": "DÃ©cada de estreno"
             }
           ]
         },
@@ -43,11 +43,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Películas"
+                  "Property": "PelÃ­culas"
                 }
               },
-              "queryRef": "fact_peliculas.Películas",
-              "nativeQueryRef": "Películas"
+              "queryRef": "fact_peliculas.PelÃ­culas",
+              "nativeQueryRef": "PelÃ­culas"
             },
             {
               "field": {
@@ -267,7 +267,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Popularidad promedio por década de estreno'"
+                  "Value": "'Popularidad promedio por dÃ©cada de estreno'"
                 }
               }
             },

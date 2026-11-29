@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'20 · Votos totales / película'"
+                  "Value": "'20 Â· Votos totales / pelÃ­cula'"
                 }
               }
             },

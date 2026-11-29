@@ -29,7 +29,7 @@
               "queryRef": "dim_fecha.periodo_estreno",
               "nativeQueryRef": "periodo_estreno",
               "active": true,
-              "displayName": "Período de estreno"
+              "displayName": "PerÃ­odo de estreno"
             }
           ]
         }
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Período de estreno'"
+                  "Value": "'PerÃ­odo de estreno'"
                 }
               }
             },
@@ -155,7 +155,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'Histórico'"
+                                "Value": "'HistÃ³rico'"
                               }
                             }
                           ]

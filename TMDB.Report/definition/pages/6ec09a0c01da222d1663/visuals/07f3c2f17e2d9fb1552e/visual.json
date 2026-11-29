@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'25 · Presupuesto total / productora'"
+                  "Value": "'25 Â· Presupuesto total / productora'"
                 }
               }
             },

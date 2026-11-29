@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'54 · Popularidad promedio / palabra clave'"
+                  "Value": "'54 Â· Popularidad promedio / palabra clave'"
                 }
               }
             },

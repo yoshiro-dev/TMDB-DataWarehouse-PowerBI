@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'32 · ROI promedio / productora'"
+                  "Value": "'32 Â· ROI promedio / productora'"
                 }
               }
             },

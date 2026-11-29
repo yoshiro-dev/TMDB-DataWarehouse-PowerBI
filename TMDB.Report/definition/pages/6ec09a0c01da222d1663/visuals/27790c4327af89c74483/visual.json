@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'35 · Calificación promedio / país de producción'"
+                  "Value": "'35 Â· CalificaciÃ³n promedio / paÃ­s de producciÃ³n'"
                 }
               }
             },

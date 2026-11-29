@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'18 · Ingresos totales / película'"
+                  "Value": "'18 Â· Ingresos totales / pelÃ­cula'"
                 }
               }
             },

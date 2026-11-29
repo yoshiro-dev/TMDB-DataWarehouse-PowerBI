@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'55 · Diferencia bruta total / palabra clave'"
+                  "Value": "'55 Â· Diferencia bruta total / palabra clave'"
                 }
               }
             },

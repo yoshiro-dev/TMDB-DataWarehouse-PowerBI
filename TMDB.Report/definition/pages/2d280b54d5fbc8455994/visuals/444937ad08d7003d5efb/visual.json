@@ -4,10 +4,10 @@
   "position": {
     "x": 363.12878230869296,
     "y": 232.81941066681748,
-    "z": 10000,
+    "z": 11000,
     "width": 1077.2241389061705,
     "height": 434.36457213958488,
-    "tabOrder": 10000
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "funnel",
@@ -42,11 +42,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Películas"
+                  "Property": "PelÃ­culas"
                 }
               },
-              "queryRef": "fact_peliculas.Películas",
-              "nativeQueryRef": "Películas"
+              "queryRef": "fact_peliculas.PelÃ­culas",
+              "nativeQueryRef": "PelÃ­culas"
             },
             {
               "field": {
@@ -223,7 +223,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Presupuesto total por año de estreno'"
+                  "Value": "'Presupuesto total por aÃ±o de estreno'"
                 }
               }
             },

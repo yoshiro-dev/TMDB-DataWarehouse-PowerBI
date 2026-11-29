@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'33 · Presupuesto total / país de producción'"
+                  "Value": "'33 Â· Presupuesto total / paÃ­s de producciÃ³n'"
                 }
               }
             },

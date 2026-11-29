@@ -29,7 +29,7 @@
               "queryRef": "dim_fecha.anio",
               "nativeQueryRef": "anio",
               "active": true,
-              "displayName": "Año de estreno"
+              "displayName": "AÃ±o de estreno"
             }
           ]
         },
@@ -43,11 +43,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Películas"
+                  "Property": "PelÃ­culas"
                 }
               },
-              "queryRef": "fact_peliculas.Películas",
-              "nativeQueryRef": "Películas"
+              "queryRef": "fact_peliculas.PelÃ­culas",
+              "nativeQueryRef": "PelÃ­culas"
             },
             {
               "field": {
@@ -267,7 +267,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Presupuesto total por año de estreno'"
+                  "Value": "'Presupuesto total por aÃ±o de estreno'"
                 }
               }
             },

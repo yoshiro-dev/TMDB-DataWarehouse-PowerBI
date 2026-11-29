@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'02 · Ingresos totales / fecha de estreno'"
+                  "Value": "'02 Â· Ingresos totales / fecha de estreno'"
                 }
               }
             },

@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'30 · Popularidad promedio / productora'"
+                  "Value": "'30 Â· Popularidad promedio / productora'"
                 }
               }
             },

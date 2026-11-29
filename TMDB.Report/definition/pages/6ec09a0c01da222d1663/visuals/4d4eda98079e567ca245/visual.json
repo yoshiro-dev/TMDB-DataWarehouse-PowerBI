@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'34 · Ingresos totales / país de producción'"
+                  "Value": "'34 Â· Ingresos totales / paÃ­s de producciÃ³n'"
                 }
               }
             },

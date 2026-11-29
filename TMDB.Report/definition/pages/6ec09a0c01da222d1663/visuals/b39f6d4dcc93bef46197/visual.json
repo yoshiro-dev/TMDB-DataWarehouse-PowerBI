@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'04 · Votos totales / fecha de estreno'"
+                  "Value": "'04 Â· Votos totales / fecha de estreno'"
                 }
               }
             },

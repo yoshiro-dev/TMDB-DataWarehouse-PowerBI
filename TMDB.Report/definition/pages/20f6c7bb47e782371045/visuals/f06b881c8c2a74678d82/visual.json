@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Duración promedio"
+                  "Property": "DuraciÃ³n promedio"
                 }
               },
-              "queryRef": "fact_peliculas.Duración promedio",
-              "nativeQueryRef": "Duración promedio"
+              "queryRef": "fact_peliculas.DuraciÃ³n promedio",
+              "nativeQueryRef": "DuraciÃ³n promedio"
             }
           ]
         }
@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Duración promedio'"
+                  "Value": "'DuraciÃ³n promedio'"
                 }
               }
             },

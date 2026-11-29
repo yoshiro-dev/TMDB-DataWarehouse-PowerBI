@@ -4,10 +4,10 @@
   "position": {
     "x": 1039.9661285275115,
     "y": 139.11455552896564,
-    "z": 10000,
+    "z": 12000,
     "width": 400.37847688824257,
     "height": 150.99018831802368,
-    "tabOrder": 10000
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Películas"
+                  "Property": "PelÃ­culas"
                 }
               },
-              "queryRef": "fact_peliculas.Películas",
-              "nativeQueryRef": "Películas"
+              "queryRef": "fact_peliculas.PelÃ­culas",
+              "nativeQueryRef": "PelÃ­culas"
             }
           ]
         }
@@ -42,7 +42,7 @@
                     "Entity": "fact_peliculas"
                   }
                 },
-                "Property": "Películas"
+                "Property": "PelÃ­culas"
               }
             },
             "direction": "Descending"

@@ -29,7 +29,7 @@
               "queryRef": "dim_genero.genero",
               "nativeQueryRef": "genero",
               "active": true,
-              "displayName": "Género"
+              "displayName": "GÃ©nero"
             }
           ]
         }
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Género'"
+                  "Value": "'GÃ©nero'"
                 }
               }
             },

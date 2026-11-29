@@ -29,7 +29,7 @@
               "queryRef": "dim_pelicula.status",
               "nativeQueryRef": "status",
               "active": true,
-              "displayName": "Estado de la película"
+              "displayName": "Estado de la pelÃ­cula"
             }
           ]
         }
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Estado de la película'"
+                  "Value": "'Estado de la pelÃ­cula'"
                 }
               }
             },

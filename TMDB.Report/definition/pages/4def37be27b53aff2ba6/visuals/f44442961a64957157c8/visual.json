@@ -29,7 +29,7 @@
               "queryRef": "dim_fecha.anio",
               "nativeQueryRef": "anio",
               "active": true,
-              "displayName": "Año de estreno"
+              "displayName": "AÃ±o de estreno"
             }
           ]
         }
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Año de estreno'"
+                  "Value": "'AÃ±o de estreno'"
                 }
               }
             },

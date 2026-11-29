@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'42 · Ingresos totales / idioma hablado'"
+                  "Value": "'42 Â· Ingresos totales / idioma hablado'"
                 }
               }
             },

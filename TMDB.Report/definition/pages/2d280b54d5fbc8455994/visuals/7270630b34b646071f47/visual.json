@@ -4,10 +4,10 @@
   "position": {
     "x": 12.162208019908377,
     "y": 354.44149086590124,
-    "z": 11000,
+    "z": 13000,
     "width": 337.06690798031786,
     "height": 151.15887110457552,
-    "tabOrder": 11000
+    "tabOrder": 13000
   },
   "visual": {
     "visualType": "slicer",
@@ -194,13 +194,6 @@
               "expr": {
                 "Literal": {
                   "Value": "14D"
-                }
-              }
-            },
-            "width": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
                 }
               }
             }

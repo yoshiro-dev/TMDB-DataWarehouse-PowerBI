@@ -42,11 +42,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Duración promedio"
+                  "Property": "DuraciÃ³n promedio"
                 }
               },
-              "queryRef": "fact_peliculas.Duración promedio",
-              "nativeQueryRef": "Duración promedio"
+              "queryRef": "fact_peliculas.DuraciÃ³n promedio",
+              "nativeQueryRef": "DuraciÃ³n promedio"
             }
           ]
         }
@@ -61,7 +61,7 @@
                     "Entity": "fact_peliculas"
                   }
                 },
-                "Property": "Duración promedio"
+                "Property": "DuraciÃ³n promedio"
               }
             },
             "direction": "Descending"
@@ -200,7 +200,7 @@
                 "Aggregation": {
                   "Expression": {
                     "SelectRef": {
-                      "ExpressionName": "fact_peliculas.Duración promedio"
+                      "ExpressionName": "fact_peliculas.DuraciÃ³n promedio"
                     }
                   },
                   "Function": 1
@@ -228,7 +228,7 @@
             }
           },
           "selector": {
-            "metadata": "fact_peliculas.Duración promedio",
+            "metadata": "fact_peliculas.DuraciÃ³n promedio",
             "id": "1"
           }
         }
@@ -336,13 +336,6 @@
               "expr": {
                 "Literal": {
                   "Value": "14D"
-                }
-              }
-            },
-            "width": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
                 }
               }
             }

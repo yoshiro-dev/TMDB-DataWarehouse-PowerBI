@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Calificación promedio"
+                  "Property": "CalificaciÃ³n promedio"
                 }
               },
-              "queryRef": "fact_peliculas.Calificación promedio",
-              "nativeQueryRef": "Calificación promedio"
+              "queryRef": "fact_peliculas.CalificaciÃ³n promedio",
+              "nativeQueryRef": "CalificaciÃ³n promedio"
             }
           ]
         }
@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Calificación promedio'"
+                  "Value": "'CalificaciÃ³n promedio'"
                 }
               }
             },

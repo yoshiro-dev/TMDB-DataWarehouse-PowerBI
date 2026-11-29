@@ -40,7 +40,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'49 · Presupuesto total / palabra clave'"
+                  "Value": "'49 Â· Presupuesto total / palabra clave'"
                 }
               }
             },

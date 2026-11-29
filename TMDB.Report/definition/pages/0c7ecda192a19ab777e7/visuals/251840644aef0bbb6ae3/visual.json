@@ -29,7 +29,7 @@
               "queryRef": "dim_genero.genero",
               "nativeQueryRef": "genero",
               "active": true,
-              "displayName": "Género"
+              "displayName": "GÃ©nero"
             }
           ]
         },
@@ -43,11 +43,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Películas"
+                  "Property": "PelÃ­culas"
                 }
               },
-              "queryRef": "fact_peliculas.Películas",
-              "nativeQueryRef": "Películas"
+              "queryRef": "fact_peliculas.PelÃ­culas",
+              "nativeQueryRef": "PelÃ­culas"
             },
             {
               "field": {
@@ -267,7 +267,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ingresos totales por género'"
+                  "Value": "'Ingresos totales por gÃ©nero'"
                 }
               }
             },
