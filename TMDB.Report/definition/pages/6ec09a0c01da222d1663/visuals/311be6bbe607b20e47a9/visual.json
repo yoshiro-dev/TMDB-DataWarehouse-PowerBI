@@ -6,12 +6,11 @@
     "y": 798,
     "width": 274,
     "height": 52,
-    "z": 4012,
-    "tabOrder": 4012
+    "z": 19000,
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "actionButton",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "text": [
         {
@@ -216,7 +215,8 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   },
   "howCreated": "InsertVisualButton"
 }
