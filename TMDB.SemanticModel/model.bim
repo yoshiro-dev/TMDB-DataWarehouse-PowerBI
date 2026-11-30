@@ -279,7 +279,7 @@
             "value": "Text"
           }
         ],
-        "expression": "\"__EJECUTA_CONFIGURAR_PARQUET__\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "expression": "\"C:\\Users\\IDEAPAD\\Documents\\Escuela\\machine\\TMDB-DataWarehouse-PowerBI\\parquet\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
         "kind": "m",
         "lineageTag": "a41f6baf-0c96-55c1-b38a-02c65da1d037"
       }
@@ -1282,6 +1282,116 @@
                 "    Tipos"
               ],
               "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "_Medidas",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "301fb2862e2243a191a8295e848eb84d"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Columna",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "fc5a8c04-696e-4684-a6e8-21ecd6b02763",
+            "sourceColumn": "[Columna]",
+            "summarizeBy": "sum",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "lineageTag": "7277c4ca-6180-4e61-bf54-0b09894ea2bc",
+        "measures": [
+          {
+            "name": "Duracion Promedio",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": "AVERAGE(fact_peliculas[runtime])",
+            "lineageTag": "140fd02e-a0fa-4412-b52d-d8b938829484"
+          },
+          {
+            "name": "Popularidad Promedio1",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": "AVERAGE(fact_peliculas[popularity])",
+            "lineageTag": "0b098be1-73b4-4388-950f-8c8636ca4627"
+          },
+          {
+            "name": "Diferencia Bruta Total1",
+            "expression": "SUM(fact_peliculas[gross_difference])",
+            "formatString": "0",
+            "lineageTag": "b0a08dee-2fee-445e-95f8-1128265ca967"
+          },
+          {
+            "name": "ROI Promedio1",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": "AVERAGE(fact_peliculas[roi_approx])",
+            "lineageTag": "6e46adcc-4401-4ccf-a2c4-8ca4e77c0285"
+          },
+          {
+            "name": "Presupuesto Total1",
+            "expression": "SUM(fact_peliculas[budget])",
+            "formatString": "0",
+            "lineageTag": "4e65f049-ba75-410e-b04e-eec649defafd"
+          },
+          {
+            "name": "Ingresos Totales1",
+            "expression": "SUM(fact_peliculas[revenue])",
+            "formatString": "0",
+            "lineageTag": "516e741c-2e88-4fca-8ed8-a182670782cb"
+          },
+          {
+            "name": "Calificacion Promedio",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ],
+            "expression": "AVERAGE(fact_peliculas[vote_average])",
+            "lineageTag": "89d9d003-2116-495f-b1c1-318835c73c7a"
+          },
+          {
+            "name": "Votos Totales1",
+            "expression": "SUM(fact_peliculas[vote_count])",
+            "formatString": "0",
+            "lineageTag": "530150dc-d2e2-42d1-8948-17ead832d63b"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Medidas",
+            "mode": "import",
+            "source": {
+              "expression": "ROW(\"Columna\", BLANK())",
+              "type": "calculated"
             }
           }
         ]
