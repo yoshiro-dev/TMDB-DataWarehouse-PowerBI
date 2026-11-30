@@ -1,0 +1,5 @@
+const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),os=require('node:os'),path=require('node:path'),crypto=require('node:crypto');
+const {hashFile,walk,validExperiment,safeRelative}=require('../verify-portable');
+test('rutas de manifiesto relativas y seguras',()=>{assert.ok(safeRelative('data/generated/catalogo.sqlite'));for(const p of ['../x','/x','C:/x','a\\b','a/../b','a//b','a.','a/'])assert.ok(!safeRelative(p));});
+test('identificadores portables restringidos',()=>{assert.ok(validExperiment('v2.2-LvKP6r','22'));assert.ok(validExperiment('v2.2.1-rgBhtO','221'));assert.ok(!validExperiment('../v2.2.1-rgBhtO','221'));assert.ok(!validExperiment('v2.2-LvKP6r','221'));});
+test('SHA256 por streaming y recorrido de carpetas',()=>{const d=fs.mkdtempSync(path.join(os.tmpdir(),'tmdb-verify-'));try{fs.mkdirSync(path.join(d,'a'));const p=path.join(d,'a','test.bin'),b=Buffer.alloc(2*1024*1024+7,17);fs.writeFileSync(p,b);assert.equal(hashFile(p),crypto.createHash('sha256').update(b).digest('hex'));assert.deepEqual(walk(d),['a/test.bin']);}finally{fs.rmSync(d,{recursive:true,force:true});}});
