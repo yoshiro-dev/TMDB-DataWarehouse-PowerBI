@@ -6,11 +6,12 @@
     "y": 783,
     "width": 1065,
     "height": 40,
-    "z": 0,
-    "tabOrder": 0
+    "z": 1000,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -19,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Cohortes de estreno, no recaudaciÃ³n por fecha de cobro. Reglas financieras de revisiÃ³n, no verificaciÃ³n externa.",
+                    "value": "Cohortes de estreno, no recaudación por fecha de cobro. Reglas financieras de revisión, no verificación externa.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -47,7 +48,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

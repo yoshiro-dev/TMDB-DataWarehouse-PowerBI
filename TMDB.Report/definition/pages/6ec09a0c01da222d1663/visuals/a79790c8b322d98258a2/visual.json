@@ -6,11 +6,12 @@
     "y": 870,
     "width": 1390,
     "height": 26,
-    "z": 5000,
-    "tabOrder": 5000
+    "z": 1000,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -19,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "TMDB Â· Datos reales exportados del Data Warehouse Â· PÃ¡ginas pendientes claramente seÃ±aladas",
+                    "value": "TMDB · Datos reales exportados del Data Warehouse · Páginas pendientes claramente señaladas",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "11pt",
@@ -47,7 +48,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

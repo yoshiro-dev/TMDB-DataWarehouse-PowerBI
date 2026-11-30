@@ -6,11 +6,12 @@
     "y": 70,
     "width": 1384,
     "height": 32,
-    "z": 2000,
-    "tabOrder": 2000
+    "z": 1000,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -19,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Responsable: Paco  Â·  DimensiÃ³n: PaÃ­s de producciÃ³n  Â·  TMDB",
+                    "value": "Responsable: Paco  ·  Dimensión: País de producción  ·  TMDB",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "14pt",
@@ -47,7 +48,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

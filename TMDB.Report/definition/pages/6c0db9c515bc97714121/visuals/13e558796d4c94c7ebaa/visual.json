@@ -6,8 +6,8 @@
     "y": 240,
     "width": 309,
     "height": 75,
-    "z": 10000,
-    "tabOrder": 10000
+    "z": 10002,
+    "tabOrder": 10002
   },
   "visual": {
     "visualType": "slicer",
@@ -29,7 +29,7 @@
               "queryRef": "dim_fecha.anio",
               "nativeQueryRef": "anio",
               "active": true,
-              "displayName": "AÃ±o de estreno"
+              "displayName": "Año de estreno"
             }
           ]
         }
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'AÃ±o de estreno'"
+                  "Value": "'Año de estreno'"
                 }
               }
             },

@@ -6,8 +6,8 @@
     "y": 112,
     "width": 336,
     "height": 102,
-    "z": 3000,
-    "tabOrder": 3000
+    "z": 4000,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "DuraciÃ³n promedio"
+                  "Property": "Duración promedio"
                 }
               },
-              "queryRef": "fact_peliculas.DuraciÃ³n promedio",
-              "nativeQueryRef": "DuraciÃ³n promedio"
+              "queryRef": "fact_peliculas.Duración promedio",
+              "nativeQueryRef": "Duración promedio"
             }
           ]
         }
@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'DuraciÃ³n promedio'"
+                  "Value": "'Duración promedio'"
                 }
               }
             },

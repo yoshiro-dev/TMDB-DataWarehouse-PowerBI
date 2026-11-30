@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Presupuesto total por aÃ±o de estreno'"
+                  "Value": "'Presupuesto total por año de estreno'"
                 }
               }
             },

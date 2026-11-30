@@ -42,11 +42,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "PelÃ­culas"
+                  "Property": "Películas"
                 }
               },
-              "queryRef": "fact_peliculas.PelÃ­culas",
-              "nativeQueryRef": "PelÃ­culas"
+              "queryRef": "fact_peliculas.Películas",
+              "nativeQueryRef": "Películas"
             },
             {
               "field": {
@@ -223,7 +223,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Presupuesto total por aÃ±o de estreno'"
+                  "Value": "'Presupuesto total por año de estreno'"
                 }
               }
             },

@@ -6,8 +6,8 @@
     "y": 342,
     "width": 299,
     "height": 78,
-    "z": 11000,
-    "tabOrder": 11000
+    "z": 15000,
+    "tabOrder": 15000
   },
   "visual": {
     "visualType": "slicer",
@@ -29,7 +29,7 @@
               "queryRef": "dim_genero.genero",
               "nativeQueryRef": "genero",
               "active": true,
-              "displayName": "GÃ©nero"
+              "displayName": "Género"
             }
           ]
         }
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'GÃ©nero'"
+                  "Value": "'Género'"
                 }
               }
             },

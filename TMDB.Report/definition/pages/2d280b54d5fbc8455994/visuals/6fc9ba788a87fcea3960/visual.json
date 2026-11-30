@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "PelÃ­culas"
+                  "Property": "Películas"
                 }
               },
-              "queryRef": "fact_peliculas.PelÃ­culas",
-              "nativeQueryRef": "PelÃ­culas"
+              "queryRef": "fact_peliculas.Películas",
+              "nativeQueryRef": "Películas"
             }
           ]
         }
@@ -42,7 +42,7 @@
                     "Entity": "fact_peliculas"
                   }
                 },
-                "Property": "PelÃ­culas"
+                "Property": "Películas"
               }
             },
             "direction": "Descending"
@@ -184,7 +184,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'PelÃ­culas con este dato'"
+                  "Value": "'Películas con este dato'"
                 }
               }
             },

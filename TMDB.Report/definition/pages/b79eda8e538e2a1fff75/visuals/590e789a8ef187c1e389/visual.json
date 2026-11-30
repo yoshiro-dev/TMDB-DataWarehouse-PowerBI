@@ -6,11 +6,12 @@
     "y": 783,
     "width": 1065,
     "height": 40,
-    "z": 0,
-    "tabOrder": 0
+    "z": 1000,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -19,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Los gÃ©neros se solapan: no sumar sus subtotales. HistÃ³rico por defecto; cambia PerÃ­odo de estreno para ver otros registros.",
+                    "value": "Los géneros se solapan: no sumar sus subtotales. Histórico por defecto; cambia Período de estreno para ver otros registros.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "12pt",
@@ -47,7 +48,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

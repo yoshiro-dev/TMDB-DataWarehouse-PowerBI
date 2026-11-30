@@ -6,11 +6,12 @@
     "y": 78,
     "width": 1390,
     "height": 42,
-    "z": 7000,
-    "tabOrder": 7000
+    "z": 1000,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -19,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "56 visualizadores potenciales  Â·  7 dimensiones Ã— 8 medidas  Â·  12 implementados / 44 pendientes de construcciÃ³n",
+                    "value": "56 visualizadores potenciales  ·  7 dimensiones × 8 medidas  ·  12 implementados / 44 pendientes de construcción",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "15pt",
@@ -47,7 +48,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

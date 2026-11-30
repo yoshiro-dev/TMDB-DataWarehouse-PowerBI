@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "338b60a1742a70b584d4",
   "position": {
-    "x": 606.3729427068605,
-    "y": 279.73078445789264,
+    "x": 360.22167487684726,
+    "y": 300.3694581280788,
     "z": 4000,
-    "width": 833.97997850800289,
-    "height": 290.1555341892427,
+    "width": 1041.8719211822661,
+    "height": 512.06896551724139,
     "tabOrder": 4000
   },
   "visual": {
@@ -84,11 +84,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "PelÃ­culas"
+                  "Property": "Películas"
                 }
               },
-              "queryRef": "fact_peliculas.PelÃ­culas",
-              "nativeQueryRef": "PelÃ­culas"
+              "queryRef": "fact_peliculas.Películas",
+              "nativeQueryRef": "Películas"
             }
           ]
         }

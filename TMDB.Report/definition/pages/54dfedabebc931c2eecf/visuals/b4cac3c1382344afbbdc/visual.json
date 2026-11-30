@@ -42,11 +42,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "PelÃ­culas"
+                  "Property": "Películas"
                 }
               },
-              "queryRef": "fact_peliculas.PelÃ­culas",
-              "nativeQueryRef": "PelÃ­culas"
+              "queryRef": "fact_peliculas.Películas",
+              "nativeQueryRef": "Películas"
             }
           ]
         },
@@ -79,11 +79,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "CalificaciÃ³n promedio"
+                  "Property": "Calificación promedio"
                 }
               },
-              "queryRef": "fact_peliculas.CalificaciÃ³n promedio",
-              "nativeQueryRef": "CalificaciÃ³n promedio"
+              "queryRef": "fact_peliculas.Calificación promedio",
+              "nativeQueryRef": "Calificación promedio"
             }
           ]
         }
