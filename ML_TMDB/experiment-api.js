@@ -2,6 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),tf=require('@tensorflow/tfjs');
 const {FEATURES,vector,applyCalibration}=require('./train-v22');
 const {TOP_GENRES}=require('./dataset');
+const {experiments221,compare221}=require('./audit-v221');
 const ROOT=path.join(__dirname,'data','generated','experiments');
 const kinds=['reference','candidate'];
 const read=(dir,file)=>JSON.parse(fs.readFileSync(path.join(dir,file),'utf8'));
@@ -36,13 +37,13 @@ function handleExperiment(req,res,url){
  if(req.method==='GET'&&url.pathname==='/comparar'){
   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8'});res.end(fs.readFileSync(path.join(__dirname,'public','comparar.html')));return true;
  }
- if(req.method==='GET'&&url.pathname==='/api/experimentos'){try{json(res,200,{experiments:experiments(),genres:TOP_GENRES});}catch(e){json(res,500,{error:e.message});}return true;}
+ if(req.method==='GET'&&url.pathname==='/api/experimentos'){try{json(res,200,{experiments:experiments(),experiments221:experiments221(),genres:TOP_GENRES});}catch(e){json(res,500,{error:e.message});}return true;}
  if(req.method!=='POST'||url.pathname!=='/api/comparar')return false;
  let body='',size=0;req.setEncoding('utf8');req.on('data',c=>{size+=Buffer.byteLength(c);if(size<=65536)body+=c;});
  req.on('end',async()=>{
   if(size>65536)return json(res,413,{error:'Petición demasiado grande.'});
-  let p,row;try{p=JSON.parse(body);row=validate(p);}catch(e){return json(res,400,{error:e.message});}
-  try{const dir=path.join(ROOT,p.experiment),models={};for(const k of kinds)models[k]=await predict(path.join(dir,k),row);json(res,200,{experiment:p.experiment,models,extrapolation:row.release_year>2023});}catch(e){console.error('Comparador:',e.message);json(res,500,{error:'No se pudieron cargar los modelos experimentales: '+e.message});}
+  let p,row;try{p=JSON.parse(body);row=validate(p);if(p.experiment221&&!experiments221().includes(p.experiment221))throw Error('Experimento v2.2.1 inválido');}catch(e){return json(res,400,{error:e.message});}
+  try{const dir=path.join(ROOT,p.experiment),models={};for(const k of kinds)models[k]=await predict(path.join(dir,k),row);const models221=p.experiment221?await compare221(p.experiment221,row):{};json(res,200,{experiment:p.experiment,models,models221,extrapolation:row.release_year>2023});}catch(e){console.error('Comparador:',e.message);json(res,500,{error:'No se pudieron cargar los modelos experimentales: '+e.message});}
  });return true;
 }
 module.exports={handleExperiment,interpret,validId};

@@ -1,0 +1,7 @@
+const test=require('node:test'),assert=require('node:assert/strict');
+const {summary,segment,budgetBand,valid221}=require('../audit-v221');
+const row=(budget,revenue,alert_count)=>({budget,revenue,alert_count});
+test('rangos presupuestarios exhaustivos y fronteras',()=>{assert.deepEqual([999,1000,10000,1000000,10000000,100000000].map(budgetBand),['Menos de 1,000','1,000 a 9,999','10,000 a 999,999','1 a menos de 10 M','10 a menos de 100 M','100 M o más']);});
+test('auditoría conserva conteos y separa alertas',()=>{const s=segment([row(100,200,1),row(1000,1000,0),row(2000,1000,0)]);assert.equal(s.total.n,3);assert.equal(s.total.positives,1);assert.equal(s.budget.reduce((a,b)=>a+b.n,0),3);assert.deepEqual(s.alerts.map(x=>x.n),[2,1]);assert.equal(summary([]).medianBudget,null);});
+test('segmentos sin ambas clases y sin muestras son seguros',()=>{const s=segment([row(100,200,0)],[{revenue:150,probability:.7}]);assert.equal(s.total.evaluation.balancedAccuracy,null);assert.equal(s.alerts[1].evaluation,null);assert.equal(s.total.smallSample,true);});
+test('identificador v2.2.1 restringido',()=>{assert.ok(valid221('v2.2.1-rgBhtO'));assert.ok(!valid221('../v2.2.1-rgBhtO'));assert.ok(!valid221('v2.2-LvKP6r'));});
