@@ -279,7 +279,7 @@
             "value": "Text"
           }
         ],
-        "expression": "\"C:\\Users\\IDEAPAD\\Documents\\Escuela\\machine\\TMDB-DataWarehouse-PowerBI\\parquet\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "expression": "\".\\parquet\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
         "kind": "m",
         "lineageTag": "a41f6baf-0c96-55c1-b38a-02c65da1d037"
       }
