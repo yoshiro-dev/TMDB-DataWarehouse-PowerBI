@@ -1,4 +1,7 @@
-# TMDB Power BI — avance 01–12
+# TMDB Power BI 
+
+# Fuente de Datos:
+https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies
 
 ## Abrir el proyecto en Windows
 
