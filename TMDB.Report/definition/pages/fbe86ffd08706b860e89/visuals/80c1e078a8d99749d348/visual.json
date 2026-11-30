@@ -93,13 +93,12 @@
                     "Entity": "fact_peliculas"
                   }
                 },
-                "Property": "Calificación promedio"
+                "Property": "Votos totales"
               }
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {
@@ -267,7 +266,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Presupuesto total por año de estreno'"
+                  "Value": "'Promedio de votos totales'"
                 }
               }
             },

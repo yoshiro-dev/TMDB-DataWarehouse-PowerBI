@@ -253,7 +253,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Presupuesto total por año de estreno'"
+                  "Value": "'Promedio de duración'"
                 }
               }
             },

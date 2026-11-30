@@ -20,21 +20,6 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_fecha"
-                    }
-                  },
-                  "Property": "fecha"
-                }
-              },
-              "queryRef": "dim_fecha.fecha",
-              "nativeQueryRef": "fecha",
-              "active": true
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
                       "Entity": "dim_productora"
                     }
                   },
@@ -43,7 +28,7 @@
               },
               "queryRef": "dim_productora.productora",
               "nativeQueryRef": "productora",
-              "active": false
+              "active": true
             }
           ]
         },
@@ -102,16 +87,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "dim_fecha"
+                    "Entity": "fact_peliculas"
                   }
                 },
-                "Property": "fecha"
+                "Property": "Votos totales"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ],
         "isDefaultSort": true
@@ -282,7 +267,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Presupuesto total por año de estreno'"
+                  "Value": "'Votos totales por productora'"
                 }
               }
             },
