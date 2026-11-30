@@ -11,6 +11,7 @@
   },
   "visual": {
     "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -19,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Medida: Ingresos totales (USD) Â· DimensiÃ³n: Idioma hablado.\nResponsable: Filip. Esta pÃ¡gina no se contabiliza como visualizador implementado.",
+                    "value": "Medida: Ingresos totales (USD) · Dimensión: Idioma hablado.\nResponsable: Filip. Esta página no se contabiliza como visualizador implementado.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "17pt",
@@ -47,7 +48,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

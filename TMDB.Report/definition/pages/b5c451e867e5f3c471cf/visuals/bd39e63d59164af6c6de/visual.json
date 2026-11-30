@@ -6,8 +6,8 @@
     "y": 112,
     "width": 336,
     "height": 102,
-    "z": 4000,
-    "tabOrder": 4000
+    "z": 4001,
+    "tabOrder": 4001
   },
   "visual": {
     "visualType": "card",
@@ -184,7 +184,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'PelÃ­culas del contexto'"
+                  "Value": "'Películas del contexto'"
                 }
               }
             },

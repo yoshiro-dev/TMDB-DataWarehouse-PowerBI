@@ -6,8 +6,8 @@
     "y": 342,
     "width": 1071,
     "height": 435,
-    "z": 17000,
-    "tabOrder": 17000
+    "z": 19000,
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "barChart",
@@ -29,7 +29,7 @@
               "queryRef": "dim_genero.genero",
               "nativeQueryRef": "genero",
               "active": true,
-              "displayName": "GÃ©nero"
+              "displayName": "Género"
             }
           ]
         },
@@ -43,11 +43,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "PelÃ­culas"
+                  "Property": "Películas"
                 }
               },
-              "queryRef": "fact_peliculas.PelÃ­culas",
-              "nativeQueryRef": "PelÃ­culas"
+              "queryRef": "fact_peliculas.Películas",
+              "nativeQueryRef": "Películas"
             },
             {
               "field": {
@@ -267,7 +267,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ingresos totales por gÃ©nero'"
+                  "Value": "'Ingresos totales por género'"
                 }
               }
             },

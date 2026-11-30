@@ -11,6 +11,7 @@
   },
   "visual": {
     "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -19,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "37 Â· DuraciÃ³n promedio por paÃ­s de producciÃ³n",
+                    "value": "37 · Duración promedio por país de producción",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "22pt",
@@ -48,7 +49,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

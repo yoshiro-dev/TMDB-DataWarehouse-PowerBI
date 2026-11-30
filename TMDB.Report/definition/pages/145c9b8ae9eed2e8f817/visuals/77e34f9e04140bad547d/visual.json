@@ -6,11 +6,12 @@
     "y": 355,
     "width": 1030,
     "height": 135,
-    "z": 2000,
-    "tabOrder": 2000
+    "z": 1000,
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -19,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Medida: Diferencia bruta total (USD) Â· DimensiÃ³n: GÃ©nero.\nResponsable: Marco. Esta pÃ¡gina no se contabiliza como visualizador implementado.",
+                    "value": "Medida: Diferencia bruta total (USD) · Dimensión: Género.\nResponsable: Marco. Esta página no se contabiliza como visualizador implementado.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "17pt",
@@ -47,7 +48,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

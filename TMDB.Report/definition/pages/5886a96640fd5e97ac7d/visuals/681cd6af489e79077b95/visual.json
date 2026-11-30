@@ -11,6 +11,7 @@
   },
   "visual": {
     "visualType": "textbox",
+    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -19,7 +20,7 @@
               {
                 "textRuns": [
                   {
-                    "value": "Medida: ROI promedio (%) Â· DimensiÃ³n: PelÃ­cula.\nResponsable: Paco. Esta pÃ¡gina no se contabiliza como visualizador implementado.",
+                    "value": "Medida: ROI promedio (%) · Dimensión: Película.\nResponsable: Paco. Esta página no se contabiliza como visualizador implementado.",
                     "textStyle": {
                       "fontFamily": "Segoe UI",
                       "fontSize": "17pt",
@@ -47,7 +48,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
+    }
   }
 }

@@ -6,8 +6,8 @@
     "y": 662,
     "width": 299,
     "height": 78,
-    "z": 15000,
-    "tabOrder": 15000
+    "z": 15004,
+    "tabOrder": 15004
   },
   "visual": {
     "visualType": "slicer",
@@ -29,7 +29,7 @@
               "queryRef": "dim_fecha.periodo_estreno",
               "nativeQueryRef": "periodo_estreno",
               "active": true,
-              "displayName": "PerÃ­odo de estreno"
+              "displayName": "Período de estreno"
             }
           ]
         }
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'PerÃ­odo de estreno'"
+                  "Value": "'Período de estreno'"
                 }
               }
             },
@@ -155,7 +155,7 @@
                           [
                             {
                               "Literal": {
-                                "Value": "'HistÃ³rico'"
+                                "Value": "'Histórico'"
                               }
                             }
                           ]

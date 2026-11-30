@@ -6,8 +6,8 @@
     "y": 342,
     "width": 1071,
     "height": 435,
-    "z": 17000,
-    "tabOrder": 17000
+    "z": 19000,
+    "tabOrder": 19000
   },
   "visual": {
     "visualType": "columnChart",
@@ -28,12 +28,27 @@
               },
               "queryRef": "dim_fecha.anio",
               "nativeQueryRef": "anio",
-              "active": true
+              "active": true,
+              "displayName": "Año de estreno"
             }
           ]
         },
         "Tooltips": {
           "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_peliculas"
+                    }
+                  },
+                  "Property": "Películas"
+                }
+              },
+              "queryRef": "fact_peliculas.Películas",
+              "nativeQueryRef": "Películas"
+            },
             {
               "field": {
                 "Measure": {
@@ -73,19 +88,18 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "fact_peliculas"
+                    "Entity": "dim_fecha"
                   }
                 },
-                "Property": "Votos totales"
+                "Property": "anio"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {
@@ -253,7 +267,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Votos totales por aÃ±o de estreno'"
+                  "Value": "'Votos totales por año de estreno'"
                 }
               }
             },

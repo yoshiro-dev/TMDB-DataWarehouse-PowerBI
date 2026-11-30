@@ -6,8 +6,8 @@
     "y": 112,
     "width": 336,
     "height": 102,
-    "z": 3000,
-    "tabOrder": 3000
+    "z": 4000,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "card",
@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "CalificaciÃ³n promedio"
+                  "Property": "Calificación promedio"
                 }
               },
-              "queryRef": "fact_peliculas.CalificaciÃ³n promedio",
-              "nativeQueryRef": "CalificaciÃ³n promedio"
+              "queryRef": "fact_peliculas.Calificación promedio",
+              "nativeQueryRef": "Calificación promedio"
             }
           ]
         }
@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'CalificaciÃ³n promedio'"
+                  "Value": "'Calificación promedio'"
                 }
               }
             },

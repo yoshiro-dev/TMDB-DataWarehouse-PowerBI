@@ -42,6 +42,20 @@
                       "Entity": "fact_peliculas"
                     }
                   },
+                  "Property": "Películas"
+                }
+              },
+              "queryRef": "fact_peliculas.Películas",
+              "nativeQueryRef": "Películas"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fact_peliculas"
+                    }
+                  },
                   "Property": "Con dato: popularity"
                 }
               },
@@ -209,7 +223,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Presupuesto total por aÃ±o de estreno'"
+                  "Value": "'Presupuesto total por año de estreno'"
                 }
               }
             },
