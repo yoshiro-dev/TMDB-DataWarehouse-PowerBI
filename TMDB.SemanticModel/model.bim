@@ -4,7 +4,7 @@
     "annotations": [
       {
         "name": "PBI_QueryOrder",
-        "value": "[\"dim_fecha\",\"dim_pelicula\",\"dim_genero\",\"dim_productora\",\"dim_pais\",\"dim_idioma\",\"dim_palabra_clave\",\"fact_peliculas\",\"bridge_pelicula_genero\",\"bridge_pelicula_productora\",\"bridge_pelicula_pais\",\"bridge_pelicula_idioma\",\"bridge_pelicula_palabra_clave\",\"RutaParquet\"]"
+        "value": "[\"dim_fecha\",\"dim_pelicula\",\"dim_genero\",\"dim_productora\",\"dim_pais\",\"dim_idioma\",\"dim_palabra_clave\",\"fact_peliculas\",\"bridge_pelicula_genero\",\"bridge_pelicula_productora\",\"bridge_pelicula_pais\",\"bridge_pelicula_idioma\",\"bridge_pelicula_palabra_clave\",\"RutaParquet\",\"catalogo_exclusion\"]"
       },
       {
         "name": "__PBI_TimeIntelligenceEnabled",
@@ -794,6 +794,62 @@
             "lineageTag": "6331aecf-0ad8-50af-85d5-a7924dc4d942",
             "sourceColumn": "palabra_clave",
             "summarizeBy": "none"
+          },
+          {
+            "name": "es_kw_valida",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "boolean",
+            "expression": [
+              "",
+              "VAR kw = TRIM(LOWER('dim_palabra_clave'[palabra_clave]))",
+              "VAR c1 = LEFT(kw, 1)",
+              "VAR es_nsfw = ",
+              "    CONTAINSSTRING(kw, \"porn\") ||",
+              "    CONTAINSSTRING(kw, \"erotic\") ||",
+              "    CONTAINSSTRING(kw, \"erotico\") ||",
+              "    CONTAINSSTRING(kw, \"erotica\") ||",
+              "    CONTAINSSTRING(kw, \"bdsm\") ||",
+              "    CONTAINSSTRING(kw, \"cumshot\") ||",
+              "    CONTAINSSTRING(kw, \"handjob\") ||",
+              "    CONTAINSSTRING(kw, \"blowjob\") ||",
+              "    CONTAINSSTRING(kw, \"fetish\") ||",
+              "    CONTAINSSTRING(kw, \"fetiche\") ||",
+              "    CONTAINSSTRING(kw, \"hentai\") ||",
+              "    CONTAINSSTRING(kw, \"nsfw\") ||",
+              "    CONTAINSSTRING(kw, \"xxx\") ||",
+              "    CONTAINSSTRING(kw, \"nudity\") ||",
+              "    CONTAINSSTRING(kw, \"desnud\") ||",
+              "    CONTAINSSTRING(kw, \"boobs\") ||",
+              "    CONTAINSSTRING(kw, \"stripper\") ||",
+              "    CONTAINSSTRING(kw, \"prostitut\") ||",
+              "    CONTAINSSTRING(kw, \"onlyfans\") ||",
+              "    CONTAINSSTRING(kw, \"masturbat\") ||",
+              "    CONTAINSSTRING(kw, \"masturbac\") ||",
+              "    CONTAINSSTRING(kw, \"orgasm\") ||",
+              "    CONTAINSSTRING(kw, \"incest\") ||",
+              "    CONTAINSSTRING(kw, \"milf\") ||",
+              "    CONTAINSSTRING(kw, \"threesome\") ||",
+              "    CONTAINSSTRING(kw, \"step sister\") ||",
+              "    CONTAINSSTRING(kw, \"stepsister\") ||",
+              "    CONTAINSSTRING(kw, \"18+\") ||",
+              "    CONTAINSSTRING(kw, \"sexo\")",
+              "VAR es_basura = ",
+              "    LEN(kw) < 3 ||",
+              "    LEN(kw) > 40 ||",
+              "    c1 IN {\"-\", \"\"\"\", \"#\", \"(\", \"*\", \".\"}",
+              "RETURN",
+              "IF(es_nsfw || es_basura, FALSE(), TRUE())"
+            ],
+            "formatString": "\"TRUE\";\"TRUE\";\"FALSE\"",
+            "isDataTypeInferred": true,
+            "lineageTag": "134b27fe-76f2-4baa-baf6-b0d2e087031f",
+            "summarizeBy": "none",
+            "type": "calculated"
           }
         ],
         "lineageTag": "329acede-f4b6-534e-86ad-78c74af46c4f",
@@ -1280,6 +1336,47 @@
                 "    Tipos = Table.TransformColumnTypes(Origen, {{\"pelicula_key\", Int64.Type}, {\"palabra_clave_key\", Int64.Type}})",
                 "in",
                 "    Tipos"
+              ],
+              "type": "m"
+            }
+          }
+        ]
+      },
+      {
+        "name": "catalogo_exclusion",
+        "annotations": [
+          {
+            "name": "PBI_ResultType",
+            "value": "Table"
+          }
+        ],
+        "columns": [
+          {
+            "name": "termino",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "string",
+            "lineageTag": "76243cfe-bf63-449b-8247-8aff5884fbcc",
+            "sourceColumn": "termino",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "3b6a428b-e43b-4dd8-88e9-fcc10edbd28c",
+        "partitions": [
+          {
+            "name": "catalogo_exclusion",
+            "mode": "import",
+            "source": {
+              "expression": [
+                "let",
+                "    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText(\"VZFBbsQgDEWvUmXbbrrrXaJZEDCDq8CPbEeTuX1HkFBmxTMyX/+JeZ6SK+EXy3T7mie/Z02wypGMNVVUo+1D+XVIn4dxg5QKReOjAgmMfcVExRxXPI6jre2B7VlxARZtFDSf4cLbdkUL1Nh2ozqirM/oyvlixeMqnp3aLoszRqsCubszMDkJHtISFNH6wMWTNtvMa6xgSYgUuW18/3x2RfzTXVxkN6hi4HYfSF+eGLnVVjrw5uavzl3W9Q/waWyKQQ1v3i3j9gc=\", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [termino = _t]),",
+                "    #\"Changed Type\" = Table.TransformColumnTypes(Source,{{\"termino\", type text}})",
+                "in",
+                "    #\"Changed Type\""
               ],
               "type": "m"
             }
