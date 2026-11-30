@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Con dato: popularity"
+                  "Property": "BI Popularidad valor líder"
                 }
               },
-              "queryRef": "fact_peliculas.Con dato: popularity",
-              "nativeQueryRef": "Con dato: popularity"
+              "queryRef": "fact_peliculas.BI Popularidad valor líder",
+              "nativeQueryRef": "BI Popularidad valor líder"
             }
           ]
         }
@@ -83,13 +83,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
                 }
               }
             }
@@ -173,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Películas con popularidad'"
+                  "Value": "'Popularidad del líder'"
                 }
               }
             },

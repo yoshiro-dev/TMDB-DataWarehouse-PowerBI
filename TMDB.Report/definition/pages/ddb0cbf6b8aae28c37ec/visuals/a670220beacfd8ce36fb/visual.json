@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Candidatas ML"
+                  "Property": "BI Duración máximo"
                 }
               },
-              "queryRef": "fact_peliculas.Candidatas ML",
-              "nativeQueryRef": "Candidatas ML"
+              "queryRef": "fact_peliculas.BI Duración máximo",
+              "nativeQueryRef": "BI Duración máximo"
             }
           ]
         }
@@ -83,13 +83,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
                 }
               }
             }
@@ -173,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Candidatas ML (ETL)'"
+                  "Value": "'Duración máxima (min)'"
                 }
               }
             },

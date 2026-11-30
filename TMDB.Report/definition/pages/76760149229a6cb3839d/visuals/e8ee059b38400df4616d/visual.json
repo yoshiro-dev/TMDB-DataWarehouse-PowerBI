@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Con dato: roi_approx"
+                  "Property": "BI ROI género líder"
                 }
               },
-              "queryRef": "fact_peliculas.Con dato: roi_approx",
-              "nativeQueryRef": "Con dato: roi_approx"
+              "queryRef": "fact_peliculas.BI ROI género líder",
+              "nativeQueryRef": "BI ROI género líder"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "16D"
                 }
               }
             },
@@ -83,13 +83,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
                 }
               }
             }
@@ -173,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Películas con ROI'"
+                  "Value": "'Líder ROI mediano (≥30, sin alertas)'"
                 }
               }
             },
@@ -191,7 +184,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "12D"
+                  "Value": "10D"
                 }
               }
             },

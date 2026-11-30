@@ -23,33 +23,14 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Duración promedio"
+                  "Property": "BI Duración base"
                 }
               },
-              "queryRef": "fact_peliculas.Duración promedio",
-              "nativeQueryRef": "Duración promedio",
-              "displayName": "Duración promedio (min)"
+              "queryRef": "fact_peliculas.BI Duración base",
+              "nativeQueryRef": "BI Duración base"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "fact_peliculas"
-                  }
-                },
-                "Property": "Duración promedio"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -102,13 +83,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "1L"
                 }
               }
             }
@@ -192,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Duración promedio (min)'"
+                  "Value": "'Duración media (min)'"
                 }
               }
             },

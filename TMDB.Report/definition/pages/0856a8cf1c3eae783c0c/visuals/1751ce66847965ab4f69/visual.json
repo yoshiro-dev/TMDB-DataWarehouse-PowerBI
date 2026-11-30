@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Con dato: vote_average"
+                  "Property": "BI Calificación máximo"
                 }
               },
-              "queryRef": "fact_peliculas.Con dato: vote_average",
-              "nativeQueryRef": "Con dato: vote_average"
+              "queryRef": "fact_peliculas.BI Calificación máximo",
+              "nativeQueryRef": "BI Calificación máximo"
             }
           ]
         }
@@ -83,13 +83,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
                 }
               }
             }
@@ -173,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Películas con calificación'"
+                  "Value": "'Mayor nota (≥100 votos)'"
                 }
               }
             },

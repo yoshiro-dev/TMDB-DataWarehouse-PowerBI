@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Con dato: gross_difference"
+                  "Property": "BI Diferencia bruta película menor"
                 }
               },
-              "queryRef": "fact_peliculas.Con dato: gross_difference",
-              "nativeQueryRef": "Con dato: gross_difference"
+              "queryRef": "fact_peliculas.BI Diferencia bruta película menor",
+              "nativeQueryRef": "BI Diferencia bruta película menor"
             }
           ]
         }
@@ -75,7 +75,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "16D"
                 }
               }
             },
@@ -83,13 +83,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
                 }
               }
             }
@@ -173,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Películas con diferencia bruta'"
+                  "Value": "'Menor diferencia sin alertas'"
                 }
               }
             },

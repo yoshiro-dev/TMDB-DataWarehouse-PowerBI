@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Con dato: runtime"
+                  "Property": "BI Duración valor líder"
                 }
               },
-              "queryRef": "fact_peliculas.Con dato: runtime",
-              "nativeQueryRef": "Con dato: runtime"
+              "queryRef": "fact_peliculas.BI Duración valor líder",
+              "nativeQueryRef": "BI Duración valor líder"
             }
           ]
         }
@@ -83,13 +83,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
                 }
               }
             }
@@ -173,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Películas con duración'"
+                  "Value": "'Duración del líder (min)'"
                 }
               }
             },

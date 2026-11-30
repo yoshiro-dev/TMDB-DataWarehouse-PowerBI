@@ -23,33 +23,14 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Votos totales"
+                  "Property": "BI Votos base"
                 }
               },
-              "queryRef": "fact_peliculas.Votos totales",
-              "nativeQueryRef": "Votos totales",
-              "displayName": "Votos totales"
+              "queryRef": "fact_peliculas.BI Votos base",
+              "nativeQueryRef": "BI Votos base"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "fact_peliculas"
-                  }
-                },
-                "Property": "Votos totales"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -102,13 +83,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "0L"
                 }
               }
             }

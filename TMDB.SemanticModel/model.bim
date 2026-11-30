@@ -1097,6 +1097,278 @@
             "expression": "MEDIAN('fact_peliculas'[roi_approx])",
             "formatString": "0.0%",
             "lineageTag": "a44710c3-bbbc-50ea-a977-43d0df8ed814"
+          },
+          {
+            "name": "BI Duración base",
+            "expression": "CALCULATE(AVERAGE('fact_peliculas'[runtime]), KEEPFILTERS('fact_peliculas'[runtime] > 0))",
+            "formatString": "0.0",
+            "description": "Solo valores conocidos y elegibles. Respeta el contexto de filtros.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Popularidad base",
+            "expression": "CALCULATE(AVERAGE('fact_peliculas'[popularity]), KEEPFILTERS(NOT ISBLANK('fact_peliculas'[popularity]) && 'fact_peliculas'[popularity] >= 0))",
+            "formatString": "0.00",
+            "description": "Solo valores conocidos y elegibles. Respeta el contexto de filtros.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Diferencia bruta base",
+            "expression": "CALCULATE(SUM('fact_peliculas'[gross_difference]), KEEPFILTERS('fact_peliculas'[budget] > 0 && 'fact_peliculas'[revenue] > 0 && NOT ISBLANK('fact_peliculas'[gross_difference]) && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\"))",
+            "formatString": "$#,0;($#,0);$0",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Respeta el contexto de filtros.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI ROI base",
+            "expression": "CALCULATE(AVERAGE('fact_peliculas'[roi_approx]), KEEPFILTERS('fact_peliculas'[budget] > 0 && 'fact_peliculas'[revenue] > 0 && NOT ISBLANK('fact_peliculas'[roi_approx]) && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\"))",
+            "formatString": "0.0%",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Respeta el contexto de filtros.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Presupuesto base",
+            "expression": "CALCULATE(SUM('fact_peliculas'[budget]), KEEPFILTERS('fact_peliculas'[budget] > 0 && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\"))",
+            "formatString": "$#,0;($#,0);$0",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Respeta el contexto de filtros.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Ingresos base",
+            "expression": "CALCULATE(SUM('fact_peliculas'[revenue]), KEEPFILTERS('fact_peliculas'[revenue] > 0 && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\"))",
+            "formatString": "$#,0;($#,0);$0",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Respeta el contexto de filtros.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Calificación base",
+            "expression": "CALCULATE(AVERAGE('fact_peliculas'[vote_average]), KEEPFILTERS('fact_peliculas'[vote_count] >= 100 && NOT ISBLANK('fact_peliculas'[vote_average]) && 'fact_peliculas'[vote_average] >= 0 && 'fact_peliculas'[vote_average] <= 10))",
+            "formatString": "0.00",
+            "description": "Solo películas con al menos 100 votos y calificación entre 0 y 10. Respeta el contexto de filtros.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Votos base",
+            "expression": "CALCULATE(SUM('fact_peliculas'[vote_count]), KEEPFILTERS('fact_peliculas'[vote_count] > 0))",
+            "formatString": "#,0",
+            "description": "Solo valores conocidos y elegibles. Respeta el contexto de filtros.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI ROI mediana",
+            "expression": "CALCULATE(MEDIAN('fact_peliculas'[roi_approx]), KEEPFILTERS('fact_peliculas'[budget] > 0 && 'fact_peliculas'[revenue] > 0 && NOT ISBLANK('fact_peliculas'[roi_approx]) && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\"))",
+            "formatString": "0.0%",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Medida de referencia de mercado.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Duración mediana",
+            "expression": "CALCULATE(MEDIAN('fact_peliculas'[runtime]), KEEPFILTERS('fact_peliculas'[runtime] > 0))",
+            "formatString": "0.0",
+            "description": "Solo valores conocidos y elegibles. Medida de referencia de mercado.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Popularidad mediana",
+            "expression": "CALCULATE(MEDIAN('fact_peliculas'[popularity]), KEEPFILTERS(NOT ISBLANK('fact_peliculas'[popularity]) && 'fact_peliculas'[popularity] >= 0))",
+            "formatString": "0.00",
+            "description": "Solo valores conocidos y elegibles. Medida de referencia de mercado.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Presupuesto promedio",
+            "expression": "CALCULATE(AVERAGE('fact_peliculas'[budget]), KEEPFILTERS('fact_peliculas'[budget] > 0 && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\"))",
+            "formatString": "$#,0;($#,0);$0",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Medida de referencia de mercado.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Ingresos promedio",
+            "expression": "CALCULATE(AVERAGE('fact_peliculas'[revenue]), KEEPFILTERS('fact_peliculas'[revenue] > 0 && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\"))",
+            "formatString": "$#,0;($#,0);$0",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Medida de referencia de mercado.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Votos promedio",
+            "expression": "CALCULATE(AVERAGE('fact_peliculas'[vote_count]), KEEPFILTERS('fact_peliculas'[vote_count] > 0))",
+            "formatString": "0.00",
+            "description": "Solo valores conocidos y elegibles. Medida de referencia de mercado.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Duración género líder",
+            "expression": "VAR grupos = FILTER(ADDCOLUMNS(FILTER(VALUES('dim_genero'[genero]), NOT ISBLANK('dim_genero'[genero])), \"@valor\", [BI Duración base], \"@n\", CALCULATE(COUNT('fact_peliculas'[runtime]), KEEPFILTERS('fact_peliculas'[runtime] > 0))), [@n] >= 30 && NOT ISBLANK([@valor]))\nVAR lider = TOPN(1, grupos, [@valor], DESC, 'dim_genero'[genero], ASC)\nRETURN CONCATENATEX(lider, 'dim_genero'[genero], \", \")",
+            "description": "Solo valores conocidos y elegibles. Ranking de géneros con al menos 30 películas con dato elegible; desempate alfabético. Géneros pueden solaparse.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Duración valor líder",
+            "expression": "VAR grupos = FILTER(ADDCOLUMNS(FILTER(VALUES('dim_genero'[genero]), NOT ISBLANK('dim_genero'[genero])), \"@valor\", [BI Duración base], \"@n\", CALCULATE(COUNT('fact_peliculas'[runtime]), KEEPFILTERS('fact_peliculas'[runtime] > 0))), [@n] >= 30 && NOT ISBLANK([@valor]))\nVAR lider = TOPN(1, grupos, [@valor], DESC, 'dim_genero'[genero], ASC)\nRETURN MAXX(lider, [@valor])",
+            "formatString": "0.0",
+            "description": "Solo valores conocidos y elegibles. Ranking de géneros con al menos 30 películas con dato elegible; desempate alfabético. Géneros pueden solaparse.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Duración género menor",
+            "expression": "VAR grupos = FILTER(ADDCOLUMNS(FILTER(VALUES('dim_genero'[genero]), NOT ISBLANK('dim_genero'[genero])), \"@valor\", [BI Duración base], \"@n\", CALCULATE(COUNT('fact_peliculas'[runtime]), KEEPFILTERS('fact_peliculas'[runtime] > 0))), [@n] >= 30 && NOT ISBLANK([@valor]))\nVAR lider = TOPN(1, grupos, [@valor], ASC, 'dim_genero'[genero], ASC)\nRETURN CONCATENATEX(lider, 'dim_genero'[genero], \", \")",
+            "description": "Solo valores conocidos y elegibles. Ranking de géneros con al menos 30 películas con dato elegible; desempate alfabético. Géneros pueden solaparse.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Popularidad género líder",
+            "expression": "VAR grupos = FILTER(ADDCOLUMNS(FILTER(VALUES('dim_genero'[genero]), NOT ISBLANK('dim_genero'[genero])), \"@valor\", [BI Popularidad base], \"@n\", CALCULATE(COUNT('fact_peliculas'[popularity]), KEEPFILTERS(NOT ISBLANK('fact_peliculas'[popularity]) && 'fact_peliculas'[popularity] >= 0))), [@n] >= 30 && NOT ISBLANK([@valor]))\nVAR lider = TOPN(1, grupos, [@valor], DESC, 'dim_genero'[genero], ASC)\nRETURN CONCATENATEX(lider, 'dim_genero'[genero], \", \")",
+            "description": "Solo valores conocidos y elegibles. Ranking de géneros con al menos 30 películas con dato elegible; desempate alfabético. Géneros pueden solaparse.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Popularidad valor líder",
+            "expression": "VAR grupos = FILTER(ADDCOLUMNS(FILTER(VALUES('dim_genero'[genero]), NOT ISBLANK('dim_genero'[genero])), \"@valor\", [BI Popularidad base], \"@n\", CALCULATE(COUNT('fact_peliculas'[popularity]), KEEPFILTERS(NOT ISBLANK('fact_peliculas'[popularity]) && 'fact_peliculas'[popularity] >= 0))), [@n] >= 30 && NOT ISBLANK([@valor]))\nVAR lider = TOPN(1, grupos, [@valor], DESC, 'dim_genero'[genero], ASC)\nRETURN MAXX(lider, [@valor])",
+            "formatString": "0.00",
+            "description": "Solo valores conocidos y elegibles. Ranking de géneros con al menos 30 películas con dato elegible; desempate alfabético. Géneros pueden solaparse.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Popularidad género menor",
+            "expression": "VAR grupos = FILTER(ADDCOLUMNS(FILTER(VALUES('dim_genero'[genero]), NOT ISBLANK('dim_genero'[genero])), \"@valor\", [BI Popularidad base], \"@n\", CALCULATE(COUNT('fact_peliculas'[popularity]), KEEPFILTERS(NOT ISBLANK('fact_peliculas'[popularity]) && 'fact_peliculas'[popularity] >= 0))), [@n] >= 30 && NOT ISBLANK([@valor]))\nVAR lider = TOPN(1, grupos, [@valor], ASC, 'dim_genero'[genero], ASC)\nRETURN CONCATENATEX(lider, 'dim_genero'[genero], \", \")",
+            "description": "Solo valores conocidos y elegibles. Ranking de géneros con al menos 30 películas con dato elegible; desempate alfabético. Géneros pueden solaparse.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Diferencia bruta género líder",
+            "expression": "VAR grupos = FILTER(ADDCOLUMNS(FILTER(VALUES('dim_genero'[genero]), NOT ISBLANK('dim_genero'[genero])), \"@valor\", [BI Diferencia bruta base], \"@n\", CALCULATE(COUNT('fact_peliculas'[gross_difference]), KEEPFILTERS('fact_peliculas'[budget] > 0 && 'fact_peliculas'[revenue] > 0 && NOT ISBLANK('fact_peliculas'[gross_difference]) && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\"))), [@n] >= 30 && NOT ISBLANK([@valor]))\nVAR lider = TOPN(1, grupos, [@valor], DESC, 'dim_genero'[genero], ASC)\nRETURN CONCATENATEX(lider, 'dim_genero'[genero], \", \")",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Ranking de géneros con al menos 30 películas con dato elegible; desempate alfabético. Géneros pueden solaparse.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Diferencia bruta valor líder",
+            "expression": "VAR grupos = FILTER(ADDCOLUMNS(FILTER(VALUES('dim_genero'[genero]), NOT ISBLANK('dim_genero'[genero])), \"@valor\", [BI Diferencia bruta base], \"@n\", CALCULATE(COUNT('fact_peliculas'[gross_difference]), KEEPFILTERS('fact_peliculas'[budget] > 0 && 'fact_peliculas'[revenue] > 0 && NOT ISBLANK('fact_peliculas'[gross_difference]) && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\"))), [@n] >= 30 && NOT ISBLANK([@valor]))\nVAR lider = TOPN(1, grupos, [@valor], DESC, 'dim_genero'[genero], ASC)\nRETURN MAXX(lider, [@valor])",
+            "formatString": "$#,0;($#,0);$0",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Ranking de géneros con al menos 30 películas con dato elegible; desempate alfabético. Géneros pueden solaparse.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Diferencia bruta género menor",
+            "expression": "VAR grupos = FILTER(ADDCOLUMNS(FILTER(VALUES('dim_genero'[genero]), NOT ISBLANK('dim_genero'[genero])), \"@valor\", [BI Diferencia bruta base], \"@n\", CALCULATE(COUNT('fact_peliculas'[gross_difference]), KEEPFILTERS('fact_peliculas'[budget] > 0 && 'fact_peliculas'[revenue] > 0 && NOT ISBLANK('fact_peliculas'[gross_difference]) && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\"))), [@n] >= 30 && NOT ISBLANK([@valor]))\nVAR lider = TOPN(1, grupos, [@valor], ASC, 'dim_genero'[genero], ASC)\nRETURN CONCATENATEX(lider, 'dim_genero'[genero], \", \")",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Ranking de géneros con al menos 30 películas con dato elegible; desempate alfabético. Géneros pueden solaparse.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI ROI género líder",
+            "expression": "VAR grupos = FILTER(ADDCOLUMNS(FILTER(VALUES('dim_genero'[genero]), NOT ISBLANK('dim_genero'[genero])), \"@valor\", [BI ROI mediana], \"@n\", CALCULATE(COUNT('fact_peliculas'[roi_approx]), KEEPFILTERS('fact_peliculas'[budget] > 0 && 'fact_peliculas'[revenue] > 0 && NOT ISBLANK('fact_peliculas'[roi_approx]) && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\"))), [@n] >= 30 && NOT ISBLANK([@valor]))\nVAR lider = TOPN(1, grupos, [@valor], DESC, 'dim_genero'[genero], ASC)\nRETURN CONCATENATEX(lider, 'dim_genero'[genero], \", \")",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Ranking de géneros con al menos 30 películas con dato elegible; desempate alfabético. Géneros pueden solaparse.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI ROI valor líder",
+            "expression": "VAR grupos = FILTER(ADDCOLUMNS(FILTER(VALUES('dim_genero'[genero]), NOT ISBLANK('dim_genero'[genero])), \"@valor\", [BI ROI mediana], \"@n\", CALCULATE(COUNT('fact_peliculas'[roi_approx]), KEEPFILTERS('fact_peliculas'[budget] > 0 && 'fact_peliculas'[revenue] > 0 && NOT ISBLANK('fact_peliculas'[roi_approx]) && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\"))), [@n] >= 30 && NOT ISBLANK([@valor]))\nVAR lider = TOPN(1, grupos, [@valor], DESC, 'dim_genero'[genero], ASC)\nRETURN MAXX(lider, [@valor])",
+            "formatString": "0.0%",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Ranking de géneros con al menos 30 películas con dato elegible; desempate alfabético. Géneros pueden solaparse.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Presupuesto película líder",
+            "expression": "VAR candidatos = FILTER('fact_peliculas', 'fact_peliculas'[budget] > 0 && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\" && NOT ISBLANK(RELATED('dim_pelicula'[title])))\nVAR lider = TOPN(1, candidatos, 'fact_peliculas'[budget], DESC, 'fact_peliculas'[pelicula_key], ASC)\nRETURN CONCATENATEX(lider, RELATED('dim_pelicula'[title]), \", \")",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Película individual identificada por pelicula_key; desempate por clave ascendente.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Presupuesto máximo",
+            "expression": "CALCULATE(MAX('fact_peliculas'[budget]), KEEPFILTERS('fact_peliculas'[budget] > 0 && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\"))",
+            "formatString": "$#,0;($#,0);$0",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Máximo dentro del contexto.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Ingresos película líder",
+            "expression": "VAR candidatos = FILTER('fact_peliculas', 'fact_peliculas'[revenue] > 0 && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\" && NOT ISBLANK(RELATED('dim_pelicula'[title])))\nVAR lider = TOPN(1, candidatos, 'fact_peliculas'[revenue], DESC, 'fact_peliculas'[pelicula_key], ASC)\nRETURN CONCATENATEX(lider, RELATED('dim_pelicula'[title]), \", \")",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Película individual identificada por pelicula_key; desempate por clave ascendente.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Ingresos máximo",
+            "expression": "CALCULATE(MAX('fact_peliculas'[revenue]), KEEPFILTERS('fact_peliculas'[revenue] > 0 && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\"))",
+            "formatString": "$#,0;($#,0);$0",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Máximo dentro del contexto.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Calificación película líder",
+            "expression": "VAR candidatos = FILTER('fact_peliculas', 'fact_peliculas'[vote_count] >= 100 && NOT ISBLANK('fact_peliculas'[vote_average]) && 'fact_peliculas'[vote_average] >= 0 && 'fact_peliculas'[vote_average] <= 10 && NOT ISBLANK(RELATED('dim_pelicula'[title])))\nVAR lider = TOPN(1, candidatos, 'fact_peliculas'[vote_average], DESC, 'fact_peliculas'[pelicula_key], ASC)\nRETURN CONCATENATEX(lider, RELATED('dim_pelicula'[title]), \", \")",
+            "description": "Solo películas con al menos 100 votos y calificación entre 0 y 10. Película individual identificada por pelicula_key; desempate por clave ascendente.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Calificación máximo",
+            "expression": "CALCULATE(MAX('fact_peliculas'[vote_average]), KEEPFILTERS('fact_peliculas'[vote_count] >= 100 && NOT ISBLANK('fact_peliculas'[vote_average]) && 'fact_peliculas'[vote_average] >= 0 && 'fact_peliculas'[vote_average] <= 10))",
+            "formatString": "0.00",
+            "description": "Solo películas con al menos 100 votos y calificación entre 0 y 10. Máximo dentro del contexto.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Votos película líder",
+            "expression": "VAR candidatos = FILTER('fact_peliculas', 'fact_peliculas'[vote_count] > 0 && NOT ISBLANK(RELATED('dim_pelicula'[title])))\nVAR lider = TOPN(1, candidatos, 'fact_peliculas'[vote_count], DESC, 'fact_peliculas'[pelicula_key], ASC)\nRETURN CONCATENATEX(lider, RELATED('dim_pelicula'[title]), \", \")",
+            "description": "Solo valores conocidos y elegibles. Película individual identificada por pelicula_key; desempate por clave ascendente.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Votos máximo",
+            "expression": "CALCULATE(MAX('fact_peliculas'[vote_count]), KEEPFILTERS('fact_peliculas'[vote_count] > 0))",
+            "formatString": "#,0",
+            "description": "Solo valores conocidos y elegibles. Máximo dentro del contexto.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Duración película líder",
+            "expression": "VAR candidatos = FILTER('fact_peliculas', 'fact_peliculas'[runtime] > 0 && NOT ISBLANK(RELATED('dim_pelicula'[title])))\nVAR lider = TOPN(1, candidatos, 'fact_peliculas'[runtime], DESC, 'fact_peliculas'[pelicula_key], ASC)\nRETURN CONCATENATEX(lider, RELATED('dim_pelicula'[title]), \", \")",
+            "description": "Solo valores conocidos y elegibles. Película individual identificada por pelicula_key; desempate por clave ascendente.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Duración máximo",
+            "expression": "CALCULATE(MAX('fact_peliculas'[runtime]), KEEPFILTERS('fact_peliculas'[runtime] > 0))",
+            "formatString": "0.0",
+            "description": "Solo valores conocidos y elegibles. Máximo dentro del contexto.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Popularidad película líder",
+            "expression": "VAR candidatos = FILTER('fact_peliculas', NOT ISBLANK('fact_peliculas'[popularity]) && 'fact_peliculas'[popularity] >= 0 && NOT ISBLANK(RELATED('dim_pelicula'[title])))\nVAR lider = TOPN(1, candidatos, 'fact_peliculas'[popularity], DESC, 'fact_peliculas'[pelicula_key], ASC)\nRETURN CONCATENATEX(lider, RELATED('dim_pelicula'[title]), \", \")",
+            "description": "Solo valores conocidos y elegibles. Película individual identificada por pelicula_key; desempate por clave ascendente.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Popularidad máximo",
+            "expression": "CALCULATE(MAX('fact_peliculas'[popularity]), KEEPFILTERS(NOT ISBLANK('fact_peliculas'[popularity]) && 'fact_peliculas'[popularity] >= 0))",
+            "formatString": "0.00",
+            "description": "Solo valores conocidos y elegibles. Máximo dentro del contexto.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Diferencia bruta película líder",
+            "expression": "VAR candidatos = FILTER('fact_peliculas', 'fact_peliculas'[budget] > 0 && 'fact_peliculas'[revenue] > 0 && NOT ISBLANK('fact_peliculas'[gross_difference]) && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\" && NOT ISBLANK(RELATED('dim_pelicula'[title])))\nVAR lider = TOPN(1, candidatos, 'fact_peliculas'[gross_difference], DESC, 'fact_peliculas'[pelicula_key], ASC)\nRETURN CONCATENATEX(lider, RELATED('dim_pelicula'[title]), \", \")",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Película individual identificada por pelicula_key; desempate por clave ascendente.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Diferencia bruta película menor",
+            "expression": "VAR candidatos = FILTER('fact_peliculas', 'fact_peliculas'[budget] > 0 && 'fact_peliculas'[revenue] > 0 && NOT ISBLANK('fact_peliculas'[gross_difference]) && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\" && NOT ISBLANK(RELATED('dim_pelicula'[title])))\nVAR lider = TOPN(1, candidatos, 'fact_peliculas'[gross_difference], ASC, 'fact_peliculas'[pelicula_key], ASC)\nRETURN CONCATENATEX(lider, RELATED('dim_pelicula'[title]), \", \")",
+            "description": "Importes positivos requeridos según el indicador; solo Sin alertas detectadas (reglas heurísticas, no verificación externa). Película individual identificada por pelicula_key; desempate por clave ascendente.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Películas calificación alta",
+            "expression": "CALCULATE(DISTINCTCOUNT('fact_peliculas'[pelicula_key]), KEEPFILTERS('fact_peliculas'[vote_count] >= 100 && NOT ISBLANK('fact_peliculas'[vote_average]) && 'fact_peliculas'[vote_average] >= 0 && 'fact_peliculas'[vote_average] <= 10 && 'fact_peliculas'[vote_average] >= 8))",
+            "formatString": "#,0",
+            "description": "Películas con calificación de al menos 8 y al menos 100 votos.",
+            "displayFolder": "BI empresarial · Marco"
+          },
+          {
+            "name": "BI Supera presupuesto",
+            "expression": "VAR total = CALCULATE(DISTINCTCOUNT('fact_peliculas'[pelicula_key]), KEEPFILTERS('fact_peliculas'[budget] > 0 && 'fact_peliculas'[revenue] > 0 && NOT ISBLANK('fact_peliculas'[gross_difference]) && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\"))\nVAR supera = CALCULATE(DISTINCTCOUNT('fact_peliculas'[pelicula_key]), KEEPFILTERS('fact_peliculas'[budget] > 0 && 'fact_peliculas'[revenue] > 0 && NOT ISBLANK('fact_peliculas'[gross_difference]) && 'fact_peliculas'[calidad_financiera] = \"Sin alertas detectadas\" && 'fact_peliculas'[revenue] > 'fact_peliculas'[budget]))\nRETURN DIVIDE(COALESCE(supera, 0), total)",
+            "formatString": "0.0%",
+            "description": "Proporción de películas con ambos importes positivos y sin alertas detectadas que superan el presupuesto de producción. No implica beneficio neto.",
+            "displayFolder": "BI empresarial · Marco"
           }
         ],
         "partitions": [

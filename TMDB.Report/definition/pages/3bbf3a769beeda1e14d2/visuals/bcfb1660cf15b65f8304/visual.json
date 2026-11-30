@@ -23,33 +23,14 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Popularidad promedio"
+                  "Property": "BI Popularidad base"
                 }
               },
-              "queryRef": "fact_peliculas.Popularidad promedio",
-              "nativeQueryRef": "Popularidad promedio",
-              "displayName": "Popularidad promedio"
+              "queryRef": "fact_peliculas.BI Popularidad base",
+              "nativeQueryRef": "BI Popularidad base"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "fact_peliculas"
-                  }
-                },
-                "Property": "Popularidad promedio"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -102,13 +83,6 @@
               "expr": {
                 "Literal": {
                   "Value": "1D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "2L"
                 }
               }
             }
@@ -192,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Popularidad promedio'"
+                  "Value": "'Popularidad media'"
                 }
               }
             },

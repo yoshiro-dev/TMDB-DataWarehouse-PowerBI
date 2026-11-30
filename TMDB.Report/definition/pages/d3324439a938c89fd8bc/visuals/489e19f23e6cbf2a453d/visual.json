@@ -23,33 +23,14 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Ingresos totales"
+                  "Property": "BI Ingresos base"
                 }
               },
-              "queryRef": "fact_peliculas.Ingresos totales",
-              "nativeQueryRef": "Ingresos totales",
-              "displayName": "Ingresos totales"
+              "queryRef": "fact_peliculas.BI Ingresos base",
+              "nativeQueryRef": "BI Ingresos base"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "fact_peliculas"
-                  }
-                },
-                "Property": "Ingresos totales"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -102,13 +83,6 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "2L"
                 }
               }
             }
@@ -192,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Ingresos totales'"
+                  "Value": "'Ingresos totales sin alertas'"
                 }
               }
             },

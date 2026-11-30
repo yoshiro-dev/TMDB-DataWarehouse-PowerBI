@@ -23,33 +23,14 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Presupuesto total"
+                  "Property": "BI Presupuesto base"
                 }
               },
-              "queryRef": "fact_peliculas.Presupuesto total",
-              "nativeQueryRef": "Presupuesto total",
-              "displayName": "Presupuesto total"
+              "queryRef": "fact_peliculas.BI Presupuesto base",
+              "nativeQueryRef": "BI Presupuesto base"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "fact_peliculas"
-                  }
-                },
-                "Property": "Presupuesto total"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -102,13 +83,6 @@
               "expr": {
                 "Literal": {
                   "Value": "0D"
-                }
-              }
-            },
-            "labelPrecision": {
-              "expr": {
-                "Literal": {
-                  "Value": "2L"
                 }
               }
             }
@@ -192,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Presupuesto total'"
+                  "Value": "'Presupuesto total sin alertas'"
                 }
               }
             },
