@@ -85,6 +85,13 @@
                   "Value": "1D"
                 }
               }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "0L"
+                }
+              }
             }
           }
         }
@@ -166,7 +173,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Películas con este dato'"
+                  "Value": "'Películas con diferencia bruta'"
                 }
               }
             },

@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Medidas"
+                      "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Ingresos Totales1"
+                  "Property": "Ingresos totales"
                 }
               },
-              "queryRef": "_Medidas.Ingresos Totales1",
-              "nativeQueryRef": "Ingresos Totales1",
+              "queryRef": "fact_peliculas.Ingresos totales",
+              "nativeQueryRef": "Ingresos totales",
               "displayName": "Ingresos totales"
             }
           ]
@@ -40,10 +40,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Medidas"
+                    "Entity": "fact_peliculas"
                   }
                 },
-                "Property": "Ingresos Totales1"
+                "Property": "Ingresos totales"
               }
             },
             "direction": "Descending"
@@ -108,7 +108,7 @@
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "1L"
+                  "Value": "2L"
                 }
               }
             }

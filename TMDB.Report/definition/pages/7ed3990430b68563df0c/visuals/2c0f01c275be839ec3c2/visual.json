@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Medidas"
+                      "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Presupuesto Total1"
+                  "Property": "Presupuesto total"
                 }
               },
-              "queryRef": "_Medidas.Presupuesto Total1",
-              "nativeQueryRef": "Presupuesto Total1",
+              "queryRef": "fact_peliculas.Presupuesto total",
+              "nativeQueryRef": "Presupuesto total",
               "displayName": "Presupuesto total"
             }
           ]
@@ -40,10 +40,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Medidas"
+                    "Entity": "fact_peliculas"
                   }
                 },
-                "Property": "Presupuesto Total1"
+                "Property": "Presupuesto total"
               }
             },
             "direction": "Descending"
@@ -108,7 +108,7 @@
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "1L"
+                  "Value": "2L"
                 }
               }
             }

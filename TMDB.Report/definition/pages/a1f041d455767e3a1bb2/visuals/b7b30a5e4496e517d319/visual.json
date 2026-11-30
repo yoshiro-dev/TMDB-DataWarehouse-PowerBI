@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Medidas"
+                      "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Diferencia Bruta Total1"
+                  "Property": "Diferencia bruta total"
                 }
               },
-              "queryRef": "_Medidas.Diferencia Bruta Total1",
-              "nativeQueryRef": "Diferencia Bruta Total1",
+              "queryRef": "fact_peliculas.Diferencia bruta total",
+              "nativeQueryRef": "Diferencia bruta total",
               "displayName": "Diferencia bruta total"
             }
           ]
@@ -40,10 +40,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Medidas"
+                    "Entity": "fact_peliculas"
                   }
                 },
-                "Property": "Diferencia Bruta Total1"
+                "Property": "Diferencia bruta total"
               }
             },
             "direction": "Descending"

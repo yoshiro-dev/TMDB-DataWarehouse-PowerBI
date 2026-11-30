@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Medidas"
+                      "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Duracion Promedio"
+                  "Property": "Duración promedio"
                 }
               },
-              "queryRef": "_Medidas.Duracion Promedio",
-              "nativeQueryRef": "Duracion Promedio",
+              "queryRef": "fact_peliculas.Duración promedio",
+              "nativeQueryRef": "Duración promedio",
               "displayName": "Duración promedio (min)"
             }
           ]
@@ -40,10 +40,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Medidas"
+                    "Entity": "fact_peliculas"
                   }
                 },
-                "Property": "Duracion Promedio"
+                "Property": "Duración promedio"
               }
             },
             "direction": "Descending"
@@ -108,7 +108,7 @@
             "labelPrecision": {
               "expr": {
                 "Literal": {
-                  "Value": "2L"
+                  "Value": "1L"
                 }
               }
             }

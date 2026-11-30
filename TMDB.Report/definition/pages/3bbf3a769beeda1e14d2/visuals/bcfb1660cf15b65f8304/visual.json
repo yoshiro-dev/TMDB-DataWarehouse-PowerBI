@@ -20,14 +20,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Medidas"
+                      "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Popularidad Promedio1"
+                  "Property": "Popularidad promedio"
                 }
               },
-              "queryRef": "_Medidas.Popularidad Promedio1",
-              "nativeQueryRef": "Popularidad Promedio1",
+              "queryRef": "fact_peliculas.Popularidad promedio",
+              "nativeQueryRef": "Popularidad promedio",
               "displayName": "Popularidad promedio"
             }
           ]
@@ -40,10 +40,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Medidas"
+                    "Entity": "fact_peliculas"
                   }
                 },
-                "Property": "Popularidad Promedio1"
+                "Property": "Popularidad promedio"
               }
             },
             "direction": "Descending"

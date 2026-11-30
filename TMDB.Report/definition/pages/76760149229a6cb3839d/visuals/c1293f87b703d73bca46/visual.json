@@ -20,15 +20,15 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "_Medidas"
+                      "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "ROI Promedio1"
+                  "Property": "ROI promedio"
                 }
               },
-              "queryRef": "_Medidas.ROI Promedio1",
-              "nativeQueryRef": "ROI Promedio1",
-              "displayName": "ROI promedio"
+              "queryRef": "fact_peliculas.ROI promedio",
+              "nativeQueryRef": "ROI promedio",
+              "displayName": "ROI promedio (%)"
             }
           ]
         }
@@ -40,10 +40,10 @@
               "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "_Medidas"
+                    "Entity": "fact_peliculas"
                   }
                 },
-                "Property": "ROI Promedio1"
+                "Property": "ROI promedio"
               }
             },
             "direction": "Descending"
@@ -94,7 +94,7 @@
             "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "22D"
+                  "Value": "20D"
                 }
               }
             },
@@ -192,7 +192,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'ROI promedio'"
+                  "Value": "'ROI promedio (%)'"
                 }
               }
             },
