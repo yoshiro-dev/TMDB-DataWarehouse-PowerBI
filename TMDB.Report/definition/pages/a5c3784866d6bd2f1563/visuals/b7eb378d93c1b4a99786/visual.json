@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "b7eb378d93c1b4a99786",
   "position": {
-    "x": 549.03681918443522,
-    "y": 224.13211922402581,
+    "x": 365,
+    "y": 250,
     "z": 5000,
-    "width": 887.84118545331148,
-    "height": 446.52678015949323,
+    "width": 1048,
+    "height": 500,
     "tabOrder": 5000
   },
   "visual": {
@@ -240,10 +240,10 @@
                 }
               }
             },
-            "titleWrap": {
+            "text": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'Popularidad promedio por palabra clave'"
                 }
               }
             },

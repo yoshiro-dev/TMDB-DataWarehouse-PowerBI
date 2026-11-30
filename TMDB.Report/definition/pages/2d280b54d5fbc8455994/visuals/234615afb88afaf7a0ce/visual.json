@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "234615afb88afaf7a0ce",
   "position": {
-    "x": 493.43815395056839,
-    "y": 123.3595384876421,
+    "x": 376,
+    "y": 112,
     "z": 8000,
-    "width": 337.06690798031786,
-    "height": 102.51003902494203,
+    "width": 336,
+    "height": 102,
     "tabOrder": 8000
   },
   "visual": {
@@ -23,32 +23,14 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Con dato: popularity"
+                  "Property": "Películas"
                 }
               },
-              "queryRef": "fact_peliculas.Con dato: popularity",
-              "nativeQueryRef": "Con dato: popularity"
+              "queryRef": "fact_peliculas.Películas",
+              "nativeQueryRef": "Películas"
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "fact_peliculas"
-                  }
-                },
-                "Property": "Con dato: popularity"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -184,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Películas del contexto'"
+                  "Value": "'Películas analizadas'"
                 }
               }
             },

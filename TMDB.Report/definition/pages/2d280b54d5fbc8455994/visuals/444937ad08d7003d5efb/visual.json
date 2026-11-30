@@ -2,15 +2,15 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "444937ad08d7003d5efb",
   "position": {
-    "x": 363.12878230869296,
-    "y": 232.81941066681748,
+    "x": 365,
+    "y": 250,
     "z": 11000,
-    "width": 1077.2241389061705,
-    "height": 434.36457213958488,
+    "width": 1048,
+    "height": 500,
     "tabOrder": 11000
   },
   "visual": {
-    "visualType": "funnel",
+    "visualType": "barChart",
     "query": {
       "queryState": {
         "Category": {
@@ -98,8 +98,7 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
     },
     "objects": {
@@ -111,7 +110,7 @@
                 "color": {
                   "expr": {
                     "Literal": {
-                      "Value": "'#40D4EE'"
+                      "Value": "'#478DF6'"
                     }
                   }
                 }
@@ -123,6 +122,28 @@
       "categoryAxis": [
         {
           "properties": {
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
             "fontSize": {
               "expr": {
                 "Literal": {
@@ -133,13 +154,35 @@
           }
         }
       ],
-      "labels": [
+      "valueAxis": [
         {
           "properties": {
-            "funnelLabelStyle": {
+            "labelColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "titleColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
               "expr": {
                 "Literal": {
-                  "Value": "'Percent of first'"
+                  "Value": "12D"
                 }
               }
             }
@@ -223,7 +266,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Presupuesto total por año de estreno'"
+                  "Value": "'Popularidad promedio por idioma hablado'"
                 }
               }
             },
@@ -343,5 +386,57 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filter944de856f2a34b8380cc",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_peliculas"
+              }
+            },
+            "Property": "Con dato: popularity"
+          }
+        },
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "fact_peliculas",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 2,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "f"
+                        }
+                      },
+                      "Property": "Con dato: popularity"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "20L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

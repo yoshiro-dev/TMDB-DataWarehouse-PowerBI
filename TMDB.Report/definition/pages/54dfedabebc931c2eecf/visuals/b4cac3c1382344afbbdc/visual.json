@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "b4cac3c1382344afbbdc",
   "position": {
-    "x": 507.33782025903514,
-    "y": 271.043493015101,
+    "x": 365,
+    "y": 250,
     "z": 5000,
-    "width": 933.0151009558283,
-    "height": 415.2525309654431,
+    "width": 1048,
+    "height": 500,
     "tabOrder": 5000
   },
   "visual": {
@@ -173,10 +173,10 @@
                 }
               }
             },
-            "titleWrap": {
+            "text": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'Calificación promedio y votos por palabra clave'"
                 }
               }
             },
@@ -357,5 +357,58 @@
         }
       ]
     }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "Filtercfd7976f8fcc4e38abb6",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "fact_peliculas"
+              }
+            },
+            "Property": "Con dato: vote_average"
+          }
+        },
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "f",
+              "Entity": "fact_peliculas",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "Comparison": {
+                  "ComparisonKind": 2,
+                  "Left": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Source": "f"
+                        }
+                      },
+                      "Property": "Con dato: vote_average"
+                    }
+                  },
+                  "Right": {
+                    "Literal": {
+                      "Value": "20L"
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        },
+        "type": "Advanced",
+        "howCreated": "User"
+      }
+    ]
   }
 }

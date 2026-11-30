@@ -36,7 +36,7 @@
                 "State": "Generated",
                 "Terms": [
                   {
-                    "AÃ±o de estreno": {
+                    "Año de estreno": {
                       "Source": {
                         "Agent": "PowerBI.VisualColumnRename",
                         "Type": "External"
@@ -57,7 +57,7 @@
                 "State": "Generated",
                 "Terms": [
                   {
-                    "DÃ©cada de estreno": {
+                    "Década de estreno": {
                       "Source": {
                         "Agent": "PowerBI.VisualColumnRename",
                         "Type": "External"
@@ -120,7 +120,7 @@
                 "State": "Generated",
                 "Terms": [
                   {
-                    "PerÃ­odo de estreno": {
+                    "Período de estreno": {
                       "Source": {
                         "Agent": "PowerBI.VisualColumnRename",
                         "Type": "External"
@@ -162,7 +162,7 @@
                 "State": "Generated",
                 "Terms": [
                   {
-                    "GÃ©nero": {
+                    "Género": {
                       "Source": {
                         "Agent": "PowerBI.VisualColumnRename",
                         "Type": "External"
@@ -183,7 +183,7 @@
                 "State": "Generated",
                 "Terms": [
                   {
-                    "PaÃ­s de producciÃ³n": {
+                    "País de producción": {
                       "Source": {
                         "Agent": "PowerBI.VisualColumnRename",
                         "Type": "External"
@@ -225,7 +225,7 @@
                 "State": "Generated",
                 "Terms": [
                   {
-                    "Estado de la pelÃ­cula": {
+                    "Estado de la película": {
                       "Source": {
                         "Agent": "PowerBI.VisualColumnRename",
                         "Type": "External"
@@ -279,7 +279,7 @@
             "value": "Text"
           }
         ],
-        "expression": "\"C:\\Proyectos\\TMDB-DataWarehouse-PowerBI\\parquet\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
+        "expression": "\"__EJECUTA_CONFIGURAR_PARQUET__\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]",
         "kind": "m",
         "lineageTag": "a41f6baf-0c96-55c1-b38a-02c65da1d037"
       }
@@ -382,11 +382,7 @@
         "annotations": [
           {
             "name": "PBI_ResultType",
-            "value": "Exception"
-          },
-          {
-            "name": "PBI_NavigationStepName",
-            "value": "Navigation"
+            "value": "Table"
           }
         ],
         "columns": [

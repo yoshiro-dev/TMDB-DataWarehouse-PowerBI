@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "4bdf9b50d41148d97675",
   "position": {
-    "x": 345.75419942310953,
-    "y": 279.73078445789264,
+    "x": 365,
+    "y": 250,
     "z": 5000,
-    "width": 1094.5987217917539,
-    "height": 317.95486680617614,
+    "width": 1048,
+    "height": 500,
     "tabOrder": 5000
   },
   "visual": {
@@ -78,19 +78,66 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "dim_palabra_clave"
+                    "Entity": "fact_peliculas"
                   }
                 },
-                "Property": "palabra_clave"
+                "Property": "Diferencia bruta total"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Diferencia bruta total por palabra clave'"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFFFFF'"
+                    }
+                  }
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "16D"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
     }
   }
 }

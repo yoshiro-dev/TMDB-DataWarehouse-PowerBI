@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "c8da71c84fe17839f7a7",
   "position": {
-    "x": 12.162208019908377,
-    "y": 123.3595384876421,
+    "x": 28,
+    "y": 112,
     "z": 7000,
-    "width": 337.06690798031786,
-    "height": 102.51003902494203,
+    "width": 336,
+    "height": 102,
     "tabOrder": 7000
   },
   "visual": {
@@ -31,24 +31,6 @@
             }
           ]
         }
-      },
-      "sortDefinition": {
-        "sort": [
-          {
-            "field": {
-              "Measure": {
-                "Expression": {
-                  "SourceRef": {
-                    "Entity": "fact_peliculas"
-                  }
-                },
-                "Property": "Popularidad promedio"
-              }
-            },
-            "direction": "Descending"
-          }
-        ],
-        "isDefaultSort": true
       }
     },
     "objects": {
@@ -184,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Presupuesto total'"
+                  "Value": "'Popularidad promedio'"
                 }
               }
             },

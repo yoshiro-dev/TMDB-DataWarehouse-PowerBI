@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "7ce3659b5557a8060628",
   "position": {
-    "x": 387.45319834850972,
-    "y": 274.51840959221761,
+    "x": 365,
+    "y": 250,
     "z": 5000,
-    "width": 1052.8997228663536,
-    "height": 349.22911600022621,
+    "width": 1048,
+    "height": 500,
     "tabOrder": 5000
   },
   "visual": {
@@ -110,10 +110,10 @@
                 }
               }
             },
-            "titleWrap": {
+            "text": {
               "expr": {
                 "Literal": {
-                  "Value": "true"
+                  "Value": "'Presupuesto total por palabra clave'"
                 }
               }
             },
