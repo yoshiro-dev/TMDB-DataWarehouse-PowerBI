@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "265802f9f3b44320e123",
   "position": {
     "x": 724,
@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Con dato: gross_difference"
+                  "Property": "Con dato: roi_approx"
                 }
               },
-              "queryRef": "fact_peliculas.Con dato: gross_difference",
-              "nativeQueryRef": "Con dato: gross_difference"
+              "queryRef": "fact_peliculas.Con dato: roi_approx",
+              "nativeQueryRef": "Con dato: roi_approx"
             }
           ]
         }
@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Películas con este dato'"
+                  "Value": "'Películas con ROI'"
                 }
               }
             },

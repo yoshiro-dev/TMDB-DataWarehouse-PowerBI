@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "5f0e65753a4ba8afd70a",
   "position": {
     "x": 28,
@@ -20,16 +20,16 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "dim_pelicula"
+                      "Entity": "dim_idioma"
                     }
                   },
-                  "Property": "financial_candidate"
+                  "Property": "idioma"
                 }
               },
-              "queryRef": "dim_pelicula.financial_candidate",
-              "nativeQueryRef": "financial_candidate",
+              "queryRef": "dim_idioma.idioma",
+              "nativeQueryRef": "idioma",
               "active": true,
-              "displayName": "Candidata ML"
+              "displayName": "Idioma hablado"
             }
           ]
         }
@@ -62,7 +62,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Candidata ML'"
+                  "Value": "'Idioma hablado'"
                 }
               }
             },

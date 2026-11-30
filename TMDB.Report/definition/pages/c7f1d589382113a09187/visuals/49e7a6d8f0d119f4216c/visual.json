@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "49e7a6d8f0d119f4216c",
   "position": {
     "x": 724,
@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Con dato: gross_difference"
+                  "Property": "Con dato: vote_count"
                 }
               },
-              "queryRef": "fact_peliculas.Con dato: gross_difference",
-              "nativeQueryRef": "Con dato: gross_difference"
+              "queryRef": "fact_peliculas.Con dato: vote_count",
+              "nativeQueryRef": "Con dato: vote_count"
             }
           ]
         }
@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Películas con este dato'"
+                  "Value": "'Películas con dato de votos'"
                 }
               }
             },

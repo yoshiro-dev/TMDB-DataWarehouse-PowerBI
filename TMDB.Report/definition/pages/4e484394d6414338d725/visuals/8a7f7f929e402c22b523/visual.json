@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "8a7f7f929e402c22b523",
   "position": {
     "x": 1072,
@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Candidatas ML"
+                  "Property": "Votos totales"
                 }
               },
-              "queryRef": "fact_peliculas.Candidatas ML",
-              "nativeQueryRef": "Candidatas ML"
+              "queryRef": "fact_peliculas.Votos totales",
+              "nativeQueryRef": "Votos totales"
             }
           ]
         }
@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Candidatas ML'"
+                  "Value": "'Votos totales'"
                 }
               }
             },

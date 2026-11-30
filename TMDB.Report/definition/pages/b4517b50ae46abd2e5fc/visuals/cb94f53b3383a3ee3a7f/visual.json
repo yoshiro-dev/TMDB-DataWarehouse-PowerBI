@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "cb94f53b3383a3ee3a7f",
   "position": {
     "x": 28,
@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Diferencia bruta total"
+                  "Property": "Duración promedio"
                 }
               },
-              "queryRef": "fact_peliculas.Diferencia bruta total",
-              "nativeQueryRef": "Diferencia bruta total"
+              "queryRef": "fact_peliculas.Duración promedio",
+              "nativeQueryRef": "Duración promedio"
             }
           ]
         }
@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Diferencia bruta total'"
+                  "Value": "'Duración promedio (min)'"
                 }
               }
             },

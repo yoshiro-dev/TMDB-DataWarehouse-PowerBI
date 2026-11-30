@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
   "name": "e237987f3b04f63c4544",
   "position": {
     "x": 28,
@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Diferencia bruta total"
+                  "Property": "Calificación promedio"
                 }
               },
-              "queryRef": "fact_peliculas.Diferencia bruta total",
-              "nativeQueryRef": "Diferencia bruta total"
+              "queryRef": "fact_peliculas.Calificación promedio",
+              "nativeQueryRef": "Calificación promedio"
             }
           ]
         }
@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Diferencia bruta total'"
+                  "Value": "'Calificación promedio'"
                 }
               }
             },
