@@ -1382,6 +1382,104 @@
             }
           }
         ]
+      },
+      {
+        "name": "_Medidas",
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "301fb2862e2243a191a8295e848eb84d"
+          }
+        ],
+        "columns": [
+          {
+            "name": "Columna",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ],
+            "dataType": "int64",
+            "formatString": "0",
+            "isDataTypeInferred": true,
+            "isHidden": true,
+            "isNameInferred": true,
+            "lineageTag": "fc5a8c04-696e-4684-a6e8-21ecd6b02763",
+            "sourceColumn": "[Columna]",
+            "summarizeBy": "sum",
+            "type": "calculatedTableColumn"
+          }
+        ],
+        "lineageTag": "7277c4ca-6180-4e61-bf54-0b09894ea2bc",
+        "measures": [
+          {
+            "name": "Duracion Promedio",
+            "expression": "[Duración promedio]",
+            "lineageTag": "140fd02e-a0fa-4412-b52d-d8b938829484",
+            "formatString": "0.0",
+            "description": "Alias de compatibilidad para las páginas 13–23 de Marco."
+          },
+          {
+            "name": "Popularidad Promedio1",
+            "expression": "[Popularidad promedio]",
+            "lineageTag": "0b098be1-73b4-4388-950f-8c8636ca4627",
+            "formatString": "0.00",
+            "description": "Alias de compatibilidad para las páginas 13–23 de Marco."
+          },
+          {
+            "name": "Diferencia Bruta Total1",
+            "expression": "[Diferencia bruta total]",
+            "formatString": "$#,0;($#,0);$0",
+            "lineageTag": "b0a08dee-2fee-445e-95f8-1128265ca967",
+            "description": "Alias de compatibilidad para las páginas 13–23 de Marco."
+          },
+          {
+            "name": "ROI Promedio1",
+            "expression": "[ROI promedio]",
+            "lineageTag": "6e46adcc-4401-4ccf-a2c4-8ca4e77c0285",
+            "formatString": "0.0%",
+            "description": "Alias de compatibilidad para las páginas 13–23 de Marco."
+          },
+          {
+            "name": "Presupuesto Total1",
+            "expression": "[Presupuesto total]",
+            "formatString": "$#,0",
+            "lineageTag": "4e65f049-ba75-410e-b04e-eec649defafd",
+            "description": "Alias de compatibilidad para las páginas 13–23 de Marco."
+          },
+          {
+            "name": "Ingresos Totales1",
+            "expression": "[Ingresos totales]",
+            "formatString": "$#,0",
+            "lineageTag": "516e741c-2e88-4fca-8ed8-a182670782cb",
+            "description": "Alias de compatibilidad para las páginas 13–23 de Marco."
+          },
+          {
+            "name": "Calificacion Promedio",
+            "expression": "[Calificación promedio]",
+            "lineageTag": "89d9d003-2116-495f-b1c1-318835c73c7a",
+            "formatString": "0.00",
+            "description": "Alias de compatibilidad para las páginas 13–23 de Marco."
+          },
+          {
+            "name": "Votos Totales1",
+            "expression": "[Votos totales]",
+            "formatString": "#,0",
+            "lineageTag": "530150dc-d2e2-42d1-8948-17ead832d63b",
+            "description": "Alias de compatibilidad para las páginas 13–23 de Marco."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "_Medidas",
+            "mode": "import",
+            "source": {
+              "expression": "ROW(\"Columna\", BLANK())",
+              "type": "calculated"
+            }
+          }
+        ]
       }
     ]
   }
