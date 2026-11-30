@@ -4,14 +4,13 @@
   "position": {
     "x": 28,
     "y": 70,
-    "width": 1384,
+    "z": 0,
     "height": 32,
-    "z": 1000,
-    "tabOrder": 1000
+    "width": 1384,
+    "tabOrder": 0
   },
   "visual": {
     "visualType": "textbox",
-    "drillFilterOtherVisuals": true,
     "objects": {
       "general": [
         {
@@ -48,6 +47,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }
