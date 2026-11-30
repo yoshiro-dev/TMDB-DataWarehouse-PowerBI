@@ -32,3 +32,15 @@ Abre http://localhost:3000. Ctrl+C detiene el servidor. El entrenamiento no es n
 Fuente TMDB: https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies
 
 Paquete reorganizado a partir de la entrega local MachineLearning.rar. Se preservó el CSV original, el código de extracción y entrenamiento, y los pesos originales. El proyecto BI se mantiene separado. No se efectuó un nuevo entrenamiento.
+
+## v2.1 — catálogo y extracción financiera
+
+El predictor sigue usando los pesos y CSV de v2.0.1. No se ha reentrenado. Para habilitar el catálogo se necesita Node.js 22.13 o posterior (SQLite integrado; en algunas versiones aparece una advertencia experimental).
+
+```powershell
+npm run test:extract
+npm run extract -- "C:\ruta\TMDB_recuperado.csv"
+npm start
+```
+
+Abre http://localhost:3000/catalogo. La fuente de 700 MB y las salidas `data/generated/` no se versionan; se regeneran desde el CSV original. La extracción no sobrescribe una carpeta de salida existente ni el modelo antiguo. Reserva 1 GB libre además del CSV. Consulta `EXTRACCION.md` para los criterios, alertas y periodos.

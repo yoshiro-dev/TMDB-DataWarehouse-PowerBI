@@ -2,6 +2,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const tf = require('@tensorflow/tfjs');
+const { handleCatalog } = require('./catalogo');
 const { TOP_GENRES, extractFeatureVector, loadAndValidateDataset } = require('./dataset');
 
 const PORT = 3000;
@@ -167,6 +168,7 @@ async function startServer() {
 
   const server = http.createServer((req, res) => {
     const parsedUrl = new URL(req.url, 'http://127.0.0.1');
+    if (handleCatalog(req, res, parsedUrl)) return;
 
     if (req.method === 'GET' && parsedUrl.pathname === '/api/resumen') {
       res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
