@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Entrega Final Pro · Predictor Financiero Cinematográfico (TMDB)</title>
+  <style>
+    * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: #0b1120; color: #f8fafc; margin: 0; padding: 24px; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 1.65rem; margin: 0 0 4px 0; color: #38bdf8; letter-spacing: -0.01em; }
+    p.sub { color: #94a3b8; margin: 0; font-size: 0.9rem; }
+    .pill-status { background: rgba(16, 185, 129, 0.14); border: 1px solid #10b981; color: #34d399; padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+
+    .kpi-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+    .kpi { background: #131c31; border: 1px solid #26334d; border-radius: 10px; padding: 14px 16px; }
+    .kpi-label { font-size: 0.72rem; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+    .kpi-val { font-size: 1.3rem; font-weight: 700; color: #f8fafc; margin-top: 4px; }
+
+    .presets-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 16px; }
+    .presets-title { font-size: 0.8rem; color: #94a3b8; margin-right: 4px; }
+    .preset-btn {
+      width: auto; margin: 0; padding: 6px 12px; font-size: 0.78rem; font-weight: 600;
+      background: #1e293b; border: 1px solid #334155; color: #e2e8f0; border-radius: 999px; cursor: pointer;
+    }
+    .preset-btn:hover { border-color: #38bdf8; color: #38bdf8; background: #0f172a; }
+
+    .grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 20px; }
+    .card { background: #131c31; border: 1px solid #26334d; border-radius: 12px; padding: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    label { display: block; font-size: 0.83rem; color: #cbd5e1; margin-bottom: 4px; }
+    input[type="number"], input[type="text"], select {
+      width: 100%; padding: 9px 10px; border-radius: 6px;
+      border: 1px solid #3b4b6b; background: #0b1120; color: #f8fafc; font-size: 0.94rem;
+      transition: border-color 0.15s;
+    }
+    input.input-error, select.input-error { border-color: #ef4444 !important; background: rgba(239, 68, 68, 0.08); }
+    .checks { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; padding: 8px; border-radius: 8px; border: 1px solid transparent; transition: 0.15s; }
+    .checks.group-error { border-color: #ef4444; background: rgba(239, 68, 68, 0.08); }
+    .chip {
+      background: #0b1120; border: 1px solid #3b4b6b; padding: 5px 10px;
+      border-radius: 20px; font-size: 0.78rem; cursor: pointer; user-select: none; transition: 0.15s;
+    }
+    .chip:hover { border-color: #38bdf8; }
+    .chip input { margin-right: 5px; }
+    .validation-banner {
+      display: none; margin-top: 12px; padding: 10px 12px; border-radius: 8px;
+      background: rgba(239, 68, 68, 0.15); border: 1px solid #ef4444; color: #fca5a5;
+      font-size: 0.83rem; text-align: left;
+    }
+    .validation-banner ul { margin: 4px 0 0 18px; padding: 0; }
+    .btn-primary {
+      width: 100%; padding: 12px; margin-top: 14px; border: none; border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #1d4ed8); color: white; font-weight: 600; font-size: 0.98rem; cursor: pointer;
+    }
+    .btn-primary:hover { filter: brightness(1.1); }
+
+    .result-box { display: flex; flex-direction: column; justify-content: space-between; }
+    .metrics-top { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .prob-ring { background: #0b1120; border: 1px solid #26334d; border-radius: 10px; padding: 14px; text-align: center; }
+    .score { font-size: 2.2rem; font-weight: 800; margin: 4px 0; }
+    .sub-metric { font-size: 0.95rem; font-weight: 600; margin-top: 4px; }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-weight: 600; font-size: 0.8rem; }
+    .success { color: #34d399; }
+    .badge.success { background: rgba(16, 185, 129, 0.18); border: 1px solid #10b981; }
+    .warning { color: #fbbf24; }
+    .badge.warning { background: rgba(245, 158, 11, 0.18); border: 1px solid #f59e0b; }
+    .danger { color: #f87171; }
+    .badge.danger { background: rgba(239, 68, 68, 0.18); border: 1px solid #ef4444; }
+    .neutral { color: #94a3b8; }
+    .badge.neutral { background: rgba(148, 163, 184, 0.15); border: 1px solid #64748b; }
+
+    .xai-box { background: #0b1120; border: 1px solid #26334d; border-radius: 10px; padding: 12px 14px; margin-bottom: 14px; }
+    .xai-title { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.04em; color: #38bdf8; font-weight: 700; margin-bottom: 8px; }
+    .xai-item { font-size: 0.82rem; margin-bottom: 6px; display: flex; align-items: flex-start; gap: 8px; color: #cbd5e1; }
+    .xai-dot { font-weight: 800; }
+
+    .comp-box { background: #0b1120; border: 1px solid #26334d; border-radius: 10px; padding: 12px 14px; }
+    .comp-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.8rem; padding: 6px 0; border-bottom: 1px solid #1e293b; }
+    .comp-row:last-child { border-bottom: none; }
+
+    .metrics-footer { border-top: 1px solid #26334d; padding-top: 10px; margin-top: 12px; font-size: 0.78rem; color: #94a3b8; }
+    .table-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; }
+    .search-input { max-width: 300px; padding: 7px 12px !important; font-size: 0.85rem !important; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #26334d; }
+    th { color: #94a3b8; font-weight: 600; }
+    .btn-load {
+      width: auto; margin: 0; padding: 4px 10px; font-size: 0.75rem; font-weight: 600;
+      background: rgba(56, 189, 248, 0.15); border: 1px solid #38bdf8; color: #38bdf8; border-radius: 6px; cursor: pointer;
+    }
+    .btn-load:hover { background: #38bdf8; color: #0b1120; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div>
+        <h1>Predictor Financiero y de Rentabilidad (TMDB)</h1>
+        <p class="sub" id="subtitulo">Red Neuronal Multi-Rama (TensorFlow.js · 24 variables de entrada)</p>
+      </div>
+      <div class="pill-status" id="modelStatus">TensorFlow.js Activo · localhost:3000</div>
+    </div>
+
+    <div class="kpi-bar">
+      <div class="kpi">
+        <div class="kpi-label">Películas Comerciales</div>
+        <div class="kpi-val" id="kpiRegistros">--</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Presupuesto Promedio</div>
+        <div class="kpi-val" id="kpiBudget">--</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Recaudación Promedio</div>
+        <div class="kpi-val" id="kpiRevenue">--</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Accuracy / F1 Test</div>
+        <div class="kpi-val" id="kpiAccuracy">--</div>
+      </div>
+    </div>
+
+    <div class="presets-bar">
+      <span class="presets-title">Escenarios rápidos:</span>
+      <button type="button" class="preset-btn" onclick="aplicarPreset('blockbuster')">Blockbuster Verano ($150M)</button>
+      <button type="button" class="preset-btn" onclick="aplicarPreset('terror')">Terror Bajo Costo ($5M)</button>
+      <button type="button" class="preset-btn" onclick="aplicarPreset('animacion')">Animación Familiar ($85M)</button>
+      <button type="button" class="preset-btn" onclick="aplicarPreset('indie')">Drama de Autor ($3.5M)</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="form-row">
+          <div>
+            <label>Presupuesto (unidad monetaria de la fuente) *</label>
+            <input type="number" id="budget" value="25000000" min="10000" max="500000000" step="500000">
+          </div>
+          <div>
+            <label>Duración (minutos) *</label>
+            <input type="number" id="runtime" value="115" min="40" max="300">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Año de Estreno *</label>
+            <input type="number" id="release_year" value="2026" min="1914" max="2035">
+          </div>
+          <div>
+            <label>Mes de Estreno *</label>
+            <select id="release_month">
+              <option value="">-- Selecciona un mes --</option>
+              <option value="1">Enero</option><option value="2">Febrero</option>
+              <option value="3">Marzo</option><option value="4">Abril</option>
+              <option value="5">Mayo</option><option value="6" selected>Junio (Verano)</option>
+              <option value="7">Julio (Verano)</option><option value="8">Agosto</option>
+              <option value="9">Septiembre</option><option value="10">Octubre</option>
+              <option value="11">Noviembre</option><option value="12">Diciembre (Navidad)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div>
+            <label>Número de Productoras *</label>
+            <input type="number" id="num_companies" value="3" min="1" max="30">
+          </div>
+          <div>
+            <label>Idioma Original *</label>
+            <select id="is_english">
+              <option value="">-- Selecciona idioma --</option>
+              <option value="true" selected>Inglés (en)</option>
+              <option value="false">Otro idioma</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Marketing y Activos (opcional — admite estado 0)</label>
+        <div class="checks" style="margin-bottom: 12px; padding-left: 0;">
+          <label class="chip"><input type="checkbox" id="has_homepage" checked>Tiene Sitio Web Oficial</label>
+          <label class="chip"><input type="checkbox" id="has_tagline" checked>Tiene Tagline Comercial</label>
+        </div>
+
+        <label>Géneros * <span id="genreCounter" style="color: #38bdf8; font-weight: 600;">(2 seleccionados · mín. 1, máx. 5)</span></label>
+        <div class="checks" id="genresContainer"></div>
+
+        <div id="validationBanner" class="validation-banner"></div>
+
+        <button type="button" class="btn-primary" onclick="evaluarPelicula()">Ejecutar Inferencia en TensorFlow.js</button>
+      </div>
+
+      <div class="card result-box">
+        <div>
+          <div class="metrics-top">
+            <div class="prob-ring">
+              <div style="color: #94a3b8; font-size: 0.72rem; letter-spacing: 0.04em;">PROBABILIDAD ESTIMADA: INGRESOS > PRESUPUESTO</div>
+              <div id="probText" class="score success">-- %</div>
+              <div id="veredictoBadge" class="badge success">Calculando...</div>
+            </div>
+
+            <div class="prob-ring">
+              <div style="color: #94a3b8; font-size: 0.72rem; letter-spacing: 0.04em;">RECAUDACIÓN ESTIMADA</div>
+              <div id="revenueText" style="font-size: 1.55rem; font-weight: 800; margin: 8px 0;">$ --</div>
+              <div id="roiText" class="sub-metric success">ROI: -- %</div>
+            </div>
+          </div>
+
+          <div class="xai-box">
+            <div class="xai-title">Reglas orientativas del escenario (no XAI)</div>
+            <div id="xaiList"></div>
+          </div>
+
+          <div class="comp-box">
+            <div class="xai-title">Referentes Reales Similares en TMDB</div>
+            <div id="compList" style="color: #94a3b8; font-size: 0.8rem;">Calculando comparables...</div>
+          </div>
+        </div>
+
+        <div class="metrics-footer" id="archInfo">
+          Cargando metadatos de arquitectura y validación...
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 20px;">
+      <div class="table-header">
+        <h3 style="margin: 0; font-size: 1.05rem; color: #38bdf8;">Explorador de Producciones Comerciales (data/peliculas.csv)</h3>
+        <input type="text" id="searchInput" class="search-input" placeholder="Buscar título o género (ej. Horror, Avatar)..." oninput="buscarPeliculas()">
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Año</th>
+            <th>Géneros</th>
+            <th>Presupuesto</th>
+            <th>Recaudación Real</th>
+            <th>Estado</th>
+            <th>Acción</th>
+          </tr>
+        </thead>
+        <tbody id="tablaMuestra"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const GENEROS = ['Action', 'Adventure', 'Animation', 'Comedy', 'Crime', 'Documentary', 'Drama', 'Family', 'Fantasy', 'Horror', 'Romance', 'Science Fiction', 'Thriller'];
+    const container = document.getElementById('genresContainer');
+    let cachePeliculas = [];
+
+    GENEROS.forEach(g => {
+      const checked = (g === 'Action' || g === 'Science Fiction') ? 'checked' : '';
+      container.innerHTML += `<label class="chip"><input type="checkbox" name="genre" value="${g}" ${checked} onchange="actualizarContadorGeneros()">${g}</label>`;
+    });
+
+    function actualizarContadorGeneros() {
+      const count = document.querySelectorAll('input[name="genre"]:checked').length;
+      const counterEl = document.getElementById('genreCounter');
+      counterEl.textContent = `(${count} ${count === 1 ? 'seleccionado' : 'seleccionados'} · mín. 1, máx. 5)`;
+      counterEl.style.color = (count === 0 || count > 5) ? '#f87171' : '#38bdf8';
+    }
+
+    function aplicarPreset(tipo) {
+      const presets = {
+        blockbuster: { budget: 150000000, runtime: 138, year: 2026, month: '7', comp: 4, eng: 'true', web: true, tag: true, genres: ['Action', 'Adventure', 'Science Fiction'] },
+        terror: { budget: 5000000, runtime: 96, year: 2026, month: '10', comp: 2, eng: 'true', web: true, tag: true, genres: ['Horror', 'Thriller'] },
+        animacion: { budget: 85000000, runtime: 102, year: 2026, month: '6', comp: 3, eng: 'true', web: true, tag: true, genres: ['Animation', 'Family', 'Comedy'] },
+        indie: { budget: 3500000, runtime: 108, year: 2026, month: '2', comp: 2, eng: 'false', web: false, tag: true, genres: ['Drama', 'Romance'] }
+      };
+      const p = presets[tipo];
+      if (!p) return;
+
+      document.getElementById('budget').value = p.budget;
+      document.getElementById('runtime').value = p.runtime;
+      document.getElementById('release_year').value = p.year;
+      document.getElementById('release_month').value = p.month;
+      document.getElementById('num_companies').value = p.comp;
+      document.getElementById('is_english').value = p.eng;
+      document.getElementById('has_homepage').checked = p.web;
+      document.getElementById('has_tagline').checked = p.tag;
+
+      document.querySelectorAll('input[name="genre"]').forEach(cb => {
+        cb.checked = p.genres.includes(cb.value);
+      });
+      actualizarContadorGeneros();
+      evaluarPelicula();
+    }
+
+    function cargarPeliculaReal(idx) {
+      const f = cachePeliculas[idx];
+      if (!f) return;
+
+      document.getElementById('budget').value = f.budget;
+      document.getElementById('runtime').value = f.runtime;
+      document.getElementById('release_year').value = f.release_year;
+      document.getElementById('release_month').value = String(f.release_month || 6);
+      document.getElementById('num_companies').value = Math.min(30, f.num_companies || 2);
+      document.getElementById('is_english').value = f.is_english ? 'true' : 'false';
+      document.getElementById('has_homepage').checked = Boolean(f.has_homepage);
+      document.getElementById('has_tagline').checked = Boolean(f.has_tagline);
+
+      const validGenres = (f.genres_list || []).filter(g => GENEROS.includes(g)).slice(0, 5);
+      if (validGenres.length === 0) validGenres.push('Drama');
+
+      document.querySelectorAll('input[name="genre"]').forEach(cb => {
+        cb.checked = validGenres.includes(cb.value);
+      });
+      actualizarContadorGeneros();
+      evaluarPelicula();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function validarFormulario() {
+      const errores = [];
+
+      const budgetEl = document.getElementById('budget');
+      const runtimeEl = document.getElementById('runtime');
+      const yearEl = document.getElementById('release_year');
+      const monthEl = document.getElementById('release_month');
+      const compEl = document.getElementById('num_companies');
+      const langEl = document.getElementById('is_english');
+      const genresBox = document.getElementById('genresContainer');
+
+      [budgetEl, runtimeEl, yearEl, monthEl, compEl, langEl].forEach(el => el.classList.remove('input-error'));
+      genresBox.classList.remove('group-error');
+
+      const budgetRaw = budgetEl.value.trim();
+      const budget = Number(budgetRaw);
+      if (!budgetRaw || !Number.isFinite(budget) || budget < 10000 || budget > 500000000) {
+        budgetEl.classList.add('input-error');
+        errores.push('Ingresa un presupuesto válido entre $10,000 y $500,000,000 en unidades de la fuente.');
+      }
+
+      const runtimeRaw = runtimeEl.value.trim();
+      const runtime = Number(runtimeRaw);
+      if (!runtimeRaw || !Number.isFinite(runtime) || runtime < 40 || runtime > 300) {
+        runtimeEl.classList.add('input-error');
+        errores.push('Ingresa una duración comercial válida (40 a 300 minutos).');
+      }
+
+      const yearRaw = yearEl.value.trim();
+      const releaseYear = Number(yearRaw);
+      if (!yearRaw || !Number.isInteger(releaseYear) || releaseYear < 1914 || releaseYear > 2035) {
+        yearEl.classList.add('input-error');
+        errores.push('Ingresa un año de estreno válido (1914 a 2035).');
+      }
+
+      if (!monthEl.value) {
+        monthEl.classList.add('input-error');
+        errores.push('Selecciona un mes de estreno.');
+      }
+
+      const compRaw = compEl.value.trim();
+      const numCompanies = Number(compRaw);
+      if (!compRaw || !Number.isInteger(numCompanies) || numCompanies < 1 || numCompanies > 30) {
+        compEl.classList.add('input-error');
+        errores.push('Indica al menos 1 casa productora (máximo 30).');
+      }
+
+      if (!langEl.value) {
+        langEl.classList.add('input-error');
+        errores.push('Selecciona el idioma original de la producción.');
+      }
+
+      const genres = Array.from(document.querySelectorAll('input[name="genre"]:checked')).map(el => el.value);
+      if (genres.length === 0) {
+        genresBox.classList.add('group-error');
+        errores.push('Selecciona al menos 1 género: un vector con 0 géneros queda fuera de distribución en la red neuronal.');
+      } else if (genres.length > 5) {
+        genresBox.classList.add('group-error');
+        errores.push('Selecciona máximo 5 géneros simultáneos.');
+      }
+
+      const banner = document.getElementById('validationBanner');
+      if (errores.length > 0) {
+        banner.style.display = 'block';
+        banner.innerHTML = `<strong>Corrige los siguientes datos antes de inferir:</strong><ul>${errores.map(e => `<li>${e}</li>`).join('')}</ul>`;
+
+        const probEl = document.getElementById('probText');
+        const badgeEl = document.getElementById('veredictoBadge');
+        const roiEl = document.getElementById('roiText');
+        probEl.textContent = '-- %';
+        probEl.className = 'score neutral';
+        badgeEl.textContent = 'Entrada incompleta';
+        badgeEl.className = 'badge neutral';
+        document.getElementById('revenueText').textContent = '$ --';
+        roiEl.textContent = 'Esperando parámetros válidos';
+        roiEl.className = 'sub-metric neutral';
+        return null;
+      }
+
+      banner.style.display = 'none';
+      return {
+        budget,
+        runtime,
+        release_year: releaseYear,
+        release_month: Number(monthEl.value),
+        num_companies: numCompanies,
+        is_english: langEl.value === 'true',
+        has_homepage: document.getElementById('has_homepage').checked,
+        has_tagline: document.getElementById('has_tagline').checked,
+        genres
+      };
+    }
+
+    function escaparHTML(valor) {
+      return String(valor ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function renderTabla(lista) {
+      cachePeliculas = lista;
+      const tbody = document.getElementById('tablaMuestra');
+      if (lista.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:#94a3b8;">No se encontraron películas con ese criterio.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = lista.map((f, idx) => {
+        const rentable = f.profitable === 1;
+        return `
+          <tr>
+            <td>${f.pelicula_id}</td>
+            <td><strong>${escaparHTML(f.title)}</strong></td>
+            <td>${f.release_year}</td>
+            <td>${escaparHTML(f.genres_raw)}</td>
+            <td>$${Number(f.budget).toLocaleString('en-US')}</td>
+            <td>$${Number(f.revenue).toLocaleString('en-US')}</td>
+            <td><span class="badge ${rentable ? 'success' : 'danger'}">${rentable ? 'Rentable' : 'Pérdida'}</span></td>
+            <td><button type="button" class="btn-load" onclick="cargarPeliculaReal(${idx})">Simular</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function buscarPeliculas() {
+      const q = document.getElementById('searchInput').value;
+      const res = await fetch(`/api/buscar?q=${encodeURIComponent(q)}`);
+      const data = await res.json();
+      renderTabla(data.resultados || []);
+    }
+
+    async function inicializarDashboard() {
+      try {
+        const [resResumen, resMetricas] = await Promise.all([
+          fetch('/api/resumen'),
+          fetch('/api/metricas')
+        ]);
+        const data = await resResumen.json();
+        const metricas = await resMetricas.json();
+
+        document.getElementById('kpiRegistros').textContent = data.registros_validos.toLocaleString('en-US');
+        document.getElementById('kpiBudget').textContent = `$${(data.promedios.budget / 1e6).toFixed(2)}M`;
+        document.getElementById('kpiRevenue').textContent = `$${(data.promedios.revenue / 1e6).toFixed(2)}M`;
+
+        if (metricas && metricas.metricas_test) {
+          const mClas = metricas.metricas_test.clasificacion_rentabilidad;
+          const mReg = metricas.metricas_test.regresion_recaudacion;
+          document.getElementById('kpiAccuracy').textContent = `${mClas.accuracy_porcentaje}% / ${mClas.f1_score_porcentaje}%`;
+          document.getElementById('archInfo').innerHTML = `
+            <strong>Arquitectura:</strong> ${escaparHTML(metricas.arquitectura.tipo)}<br><strong>Alcance:</strong> Ingresos mayores que presupuesto; no utilidad neta. Importes sin verificación de moneda ni inflación. Probabilidad sin calibración comprobada.<br>
+            <strong>Prueba aleatoria (20%):</strong> Accuracy ${mClas.accuracy_porcentaje}% · F1-Score ${mClas.f1_score_porcentaje}% · RMSE log ${mReg.rmse_log}
+          `;
+        }
+
+        renderTabla(data.muestra_peliculas || []);
+      } catch (e) {
+        console.error('Error inicializando dashboard:', e);
+      }
+    }
+
+    async function evaluarPelicula() {
+      const payload = validarFormulario();
+      if (!payload) return;
+
+      const res = await fetch('/api/predecir', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+
+      if (data.error) {
+        const banner = document.getElementById('validationBanner');
+        banner.style.display = 'block';
+        banner.innerHTML = `<strong>Error del servidor:</strong> ${escaparHTML(data.error)}`;
+        return;
+      }
+
+      const rev = data.prediccion.revenue_estimado_usd;
+      const roi = data.prediccion.roi_estimado_porcentaje;
+      const prob = data.prediccion.probabilidad_rentabilidad_porcentaje;
+
+      let nivel = 'warning';
+      let veredicto = 'Puntuación intermedia del modelo';
+      if (prob >= 65) {
+        nivel = 'success';
+        veredicto = 'Puntuación alta del modelo';
+      } else if (prob < 45) {
+        nivel = 'danger';
+        veredicto = 'Puntuación baja del modelo';
+      }
+
+      const probEl = document.getElementById('probText');
+      const badgeEl = document.getElementById('veredictoBadge');
+      const roiEl = document.getElementById('roiText');
+
+      probEl.textContent = `${prob} %`;
+      probEl.className = `score ${nivel}`;
+      badgeEl.textContent = veredicto;
+      badgeEl.className = `badge ${nivel}`;
+
+      document.getElementById('revenueText').textContent = `$${rev.toLocaleString('en-US')}`;
+      roiEl.textContent = `ROI Estimado: ${roi > 0 ? '+' : ''}${roi} %`;
+      roiEl.className = `sub-metric ${nivel}`;
+
+      // Render explicabilidad XAI
+      const xaiList = document.getElementById('xaiList');
+      xaiList.innerHTML = (data.factores || []).map(f => {
+        const icon = f.tipo === 'positivo' ? '<span class="xai-dot success">+</span>' :
+                     f.tipo === 'riesgo' ? '<span class="xai-dot danger">!</span>' :
+                     '<span class="xai-dot warning">•</span>';
+        return `<div class="xai-item">${icon}<span>${escaparHTML(f.texto)}</span></div>`;
+      }).join('');
+
+      // Render películas comparables reales
+      const compList = document.getElementById('compList');
+      if (!data.comparables || data.comparables.length === 0) {
+        compList.innerHTML = 'Sin referentes directos en ese rango de presupuesto.';
+      } else {
+        compList.innerHTML = data.comparables.map(c => `
+          <div class="comp-row">
+            <div><strong>${escaparHTML(c.title)}</strong> (${c.release_year}) · <span style="color:#94a3b8;">Ppto: $${(c.budget/1e6).toFixed(1)}M</span></div>
+            <div class="${c.profitable ? 'success' : 'danger'}" style="font-weight:600;">
+              $${(c.revenue/1e6).toFixed(1)}M (${c.roi_real > 0 ? '+' : ''}${c.roi_real}%)
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    inicializarDashboard();
+    evaluarPelicula();
+  </script>
+</body>
+</html>

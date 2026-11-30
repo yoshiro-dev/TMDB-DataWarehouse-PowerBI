@@ -1,0 +1,19 @@
+{
+  "name": "ml-tmdb",
+  "version": "2.0.1",
+  "description": "Predictor TMDB de ingresos y clasificación ingresos > presupuesto, TensorFlow.js",
+  "main": "app.js",
+  "scripts": {
+    "check": "node app.js --check",
+    "train": "node train.js",
+    "start": "node app.js",
+    "evaluate": "node evaluate.js"
+  },
+  "dependencies": {
+    "@tensorflow/tfjs": "^4.22.0"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "version": "Entrega Final Pro — Multi-Branch Neural Network (TensorFlow.js)",
+  "fecha_entrenamiento": "2026-11-30T06:05:58.448Z",
+  "dataset": {
+    "total_validos": 8748,
+    "entrenamiento_80": 6998,
+    "prueba_20": 1750
+  },
+  "arquitectura": {
+    "tipo": "Multi-Branch MLP (Dense 96 + BatchNorm -> Dense 48 -> Ramas Regresión/Clasificación)",
+    "entradas_count": 24,
+    "features": [
+      "log_budget",
+      "runtime",
+      "log_budget_per_min",
+      "release_year",
+      "release_month",
+      "is_peak_season",
+      "is_english",
+      "log_companies",
+      "has_homepage",
+      "has_tagline",
+      "genre_count",
+      "genre_Action",
+      "genre_Adventure",
+      "genre_Animation",
+      "genre_Comedy",
+      "genre_Crime",
+      "genre_Documentary",
+      "genre_Drama",
+      "genre_Family",
+      "genre_Fantasy",
+      "genre_Horror",
+      "genre_Romance",
+      "genre_Science Fiction",
+      "genre_Thriller"
+    ],
+    "salidas": [
+      "revenue_estimado_usd",
+      "probabilidad_rentabilidad"
+    ]
+  },
+  "metricas_test": {
+    "clasificacion_rentabilidad": {
+      "accuracy_porcentaje": 71.14,
+      "precision_porcentaje": 75.14,
+      "recall_porcentaje": 86.8,
+      "f1_score_porcentaje": 80.55,
+      "matriz_confusion": {
+        "tp": 1046,
+        "fp": 346,
+        "tn": 199,
+        "fn": 159
+      }
+    },
+    "regresion_recaudacion": {
+      "rmse_log": 1.4972,
+      "mae_log": 1.1297
+    }
+  },
+  "normalizacion": {
+    "means": [
+      16.128462268414822,
+      109.97484995713062,
+      11.445813284197818,
+      2000.6790511574736,
+      6.963132323521006,
+      0.41626178908259504,
+      0.8105172906544728,
+      1.3282535086876197,
+      0.34152615032866535,
+      0.8511003143755359,
+      2.5617319234066875,
+      0.2469276936267505,
+      0.1709059731351815,
+      0.05458702486424693,
+      0.3661046013146613,
+      0.15390111460417263,
+      0.011003143755358673,
+      0.4628465275793084,
+      0.10017147756501858,
+      0.09659902829379823,
+      0.11689054015432981,
+      0.19205487282080594,
+      0.10645898828236638,
+      0.2523578165190054
+    ],
+    "stds": [
+      1.6474953732935156,
+      21.632176681073883,
+      1.6158177774664206,
+      18.212046665353842,
+      3.39822609229787,
+      0.4929380407640904,
+      0.391891582206873,
+      0.4735540516622208,
+      0.47422150833795823,
+      0.3559895633939091,
+      1.0296290650459201,
+      0.43122431256472477,
+      0.376426781037012,
+      0.2271723609524529,
+      0.48173854133845095,
+      0.36085393378455244,
+      0.10431718258685309,
+      0.49861770875801786,
+      0.30022850072480795,
+      0.29541099510087276,
+      0.3212898096372887,
+      0.39391597917141513,
+      0.3084241756027945,
+      0.4343654555334295
+    ]
+  }
+}
