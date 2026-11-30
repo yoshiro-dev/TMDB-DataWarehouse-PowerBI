@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Con dato: vote_count"
+                  "Property": "Con dato: vote_average"
                 }
               },
-              "queryRef": "fact_peliculas.Con dato: vote_count",
-              "nativeQueryRef": "Con dato: vote_count"
+              "queryRef": "fact_peliculas.Con dato: vote_average",
+              "nativeQueryRef": "Con dato: vote_average"
             }
           ]
         }
@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Películas con este dato'"
+                  "Value": "'Películas evaluadas'"
                 }
               }
             },

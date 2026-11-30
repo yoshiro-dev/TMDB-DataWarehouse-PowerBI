@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Candidatas ML"
+                  "Property": "Ingresos totales"
                 }
               },
-              "queryRef": "fact_peliculas.Candidatas ML",
-              "nativeQueryRef": "Candidatas ML"
+              "queryRef": "fact_peliculas.Ingresos totales",
+              "nativeQueryRef": "Ingresos totales"
             }
           ]
         }
@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Candidatas ML'"
+                  "Value": "'Ingresos totales'"
                 }
               }
             },

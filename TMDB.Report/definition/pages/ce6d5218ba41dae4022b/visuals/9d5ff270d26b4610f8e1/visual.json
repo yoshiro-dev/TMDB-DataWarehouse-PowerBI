@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Candidatas ML"
+                  "Property": "Votos totales"
                 }
               },
-              "queryRef": "fact_peliculas.Candidatas ML",
-              "nativeQueryRef": "Candidatas ML"
+              "queryRef": "fact_peliculas.Votos totales",
+              "nativeQueryRef": "Votos totales"
             }
           ]
         }
@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Candidatas ML'"
+                  "Value": "'Votos totales'"
                 }
               }
             },

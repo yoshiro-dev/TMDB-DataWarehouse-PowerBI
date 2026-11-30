@@ -23,11 +23,11 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "Candidatas ML"
+                  "Property": "Diferencia bruta total"
                 }
               },
-              "queryRef": "fact_peliculas.Candidatas ML",
-              "nativeQueryRef": "Candidatas ML"
+              "queryRef": "fact_peliculas.Diferencia bruta total",
+              "nativeQueryRef": "Diferencia bruta total"
             }
           ]
         }
@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Candidatas ML'"
+                  "Value": "'Diferencia bruta total'"
                 }
               }
             },

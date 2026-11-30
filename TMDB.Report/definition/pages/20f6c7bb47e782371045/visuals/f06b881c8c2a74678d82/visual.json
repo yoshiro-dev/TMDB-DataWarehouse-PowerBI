@@ -166,7 +166,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Duración promedio'"
+                  "Value": "'Duración promedio (min)'"
                 }
               }
             },
