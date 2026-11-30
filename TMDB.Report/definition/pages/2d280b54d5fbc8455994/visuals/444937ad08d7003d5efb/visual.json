@@ -42,20 +42,6 @@
                       "Entity": "fact_peliculas"
                     }
                   },
-                  "Property": "PelÃ­culas"
-                }
-              },
-              "queryRef": "fact_peliculas.PelÃ­culas",
-              "nativeQueryRef": "PelÃ­culas"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_peliculas"
-                    }
-                  },
                   "Property": "Con dato: popularity"
                 }
               },

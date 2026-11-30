@@ -1,0 +1,13 @@
+{
+  "name": "tmdb-revenue-predictor",
+  "version": "0.1.0",
+  "description": "Avance 01: Extracción, validación y lectura de fuente de conocimiento TMDB sin entrenamiento.",
+  "main": "app.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "check": "node app.js --check",
+    "start": "node app.js"
+  }
+}

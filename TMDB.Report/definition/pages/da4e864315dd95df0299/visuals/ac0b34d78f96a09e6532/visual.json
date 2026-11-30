@@ -21,10 +21,10 @@
                   {
                     "value": "55 Â· Diferencia bruta total por palabra clave",
                     "textStyle": {
+                      "fontWeight": "bold",
                       "fontFamily": "Segoe UI",
                       "fontSize": "22pt",
-                      "color": "#F6C86B",
-                      "fontWeight": "bold"
+                      "color": "#f6c86b"
                     }
                   }
                 ]
