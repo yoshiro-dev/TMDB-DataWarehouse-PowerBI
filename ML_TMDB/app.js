@@ -5,6 +5,7 @@ const tf = require('@tensorflow/tfjs');
 const { handleCatalog } = require('./catalogo');
 const { handleExperiment } = require('./experiment-api');
 const { handleAudit } = require('./audit-v221');
+const { handleLab } = require('./lab-api');
 const { TOP_GENRES, extractFeatureVector, loadAndValidateDataset } = require('./dataset');
 
 const PORT = 3000;
@@ -170,6 +171,7 @@ async function startServer() {
 
   const server = http.createServer((req, res) => {
     const parsedUrl = new URL(req.url, 'http://127.0.0.1');
+    if (handleLab(req, res, parsedUrl)) return;
     if (handleAudit(req, res, parsedUrl)) return;
     if (handleExperiment(req, res, parsedUrl)) return;
     if (handleCatalog(req, res, parsedUrl)) return;

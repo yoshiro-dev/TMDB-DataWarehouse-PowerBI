@@ -41,7 +41,8 @@ async function smoke(m){
   if(!Number.isFinite(old.prediccion?.revenue_estimado_usd)||[r.models?.reference,r.models?.candidate,r.models221?.linear,r.models221?.neural].some(x=>!Number.isFinite(x?.revenue)||!Number.isFinite(x?.probability)))throw Error('Predicciones incompletas');
   const c=await request('/api/catalogo?q=action&limit=1'),a=await request('/api/auditoria?experiment='+encodeURIComponent(m.experiments.v221));
   if(!Array.isArray(c.results)||!a.models?.neural?.calibration2020||!a.models?.linear?.stop2019)throw Error('Catálogo o auditoría incompletos');
-  for(const route of ['/','/comparar','/catalogo','/auditoria']){const r=await fetch('http://127.0.0.1:3000'+route,{signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error(route+' HTTP '+r.status);await r.text();}
+  const lab=await request('/api/lab?v22='+encodeURIComponent(m.experiments.v22)+'&v221='+encodeURIComponent(m.experiments.v221));if(lab.models.length!==5||!lab.portable)throw Error('Laboratorio portable incompleto');
+  for(const route of ['/','/comparar','/catalogo','/auditoria','/lab']){const r=await fetch('http://127.0.0.1:3000'+route,{signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error(route+' HTTP '+r.status);await r.text();}
   console.log('Prueba funcional OK: cinco modelos, catálogo, auditoría y páginas.');
  }finally{child.kill();}
 }

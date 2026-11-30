@@ -3,7 +3,7 @@ const fs=require('node:fs'),path=require('node:path');
 const {spawnSync}=require('node:child_process');
 const {hashFile,walk,validExperiment}=require('./verify-portable');
 const ROOT=__dirname;
-const CODE=['app.js','catalogo.js','dataset.js','evaluate.js','extract.js','train.js','train-v22.js','train-v221.js','experiment-api.js','audit-v221.js','export-portable.js','verify-portable.js','package.json','package-lock.json','README.md','AUDITORIA.md','EXTRACCION.md','EXPERIMENTO_V22.md','OPTIMIZACION_V221.md','AUDITORIA_V221.md','PORTABILIDAD.md','Iniciar_TMDB.bat','Verificar_Instalacion.bat','public','model','tests','data/peliculas.csv'];
+const CODE=['app.js','catalogo.js','dataset.js','evaluate.js','extract.js','train.js','train-v22.js','train-v221.js','experiment-api.js','audit-v221.js','lab-api.js','LAB_V23.md','export-portable.js','verify-portable.js','package.json','package-lock.json','README.md','AUDITORIA.md','EXTRACCION.md','EXPERIMENTO_V22.md','OPTIMIZACION_V221.md','AUDITORIA_V221.md','PORTABILIDAD.md','Iniciar_TMDB.bat','Verificar_Instalacion.bat','public','model','tests','data/peliculas.csv'];
 const GENERATED=['catalogo.sqlite','auditoria.json','financial_candidates.csv','financial_sin_alertas.csv','financial_excluidas.csv'];
 function isInside(parent,child){const r=path.relative(parent,child);return r===''||(!r.startsWith('..'+path.sep)&&r!=='..'&&!path.isAbsolute(r));}
 function copy(src,dst){
@@ -29,7 +29,7 @@ function main(){
  try{
   for(const [src,rel] of items){console.log('Copiando:',rel);copy(src,path.join(tmp,rel));}
   const files=walk(tmp).map(p=>({path:p,bytes:fs.statSync(path.join(tmp,p)).size,sha256:hashFile(path.join(tmp,p))}));
-  const manifest={format:1,version:'2.2.2-portable-preview',created:new Date().toISOString(),node:process.version,arch:process.arch,experiments:{v22:id22,v221:id221},files};
+  const manifest={format:1,version:'2.3.0-portable-preview',created:new Date().toISOString(),node:process.version,arch:process.arch,experiments:{v22:id22,v221:id221},files};
   fs.writeFileSync(path.join(tmp,'manifest.json'),JSON.stringify(manifest,null,2));
   const result=spawnSync(path.join(tmp,'runtime','node.exe'),[path.join(tmp,'verify-portable.js')],{cwd:tmp,stdio:'inherit'});
   if(result.error||result.status!==0)throw Error('La copia no superó la verificación.');
