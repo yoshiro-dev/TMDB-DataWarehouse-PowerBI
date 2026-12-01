@@ -1,64 +1,84 @@
-# TMDB Power BI 
+# TMDB · Data Warehouse, Power BI y Machine Learning
 
-# Fuente de Datos:
-https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies
+Proyecto de la Universidad Tecnológica de Tecámac. Integra un catálogo de **1,537,338 películas** de TMDB, un Data Warehouse en PostgreSQL, **56 visualizadores en Power BI** y un predictor financiero con Node.js y TensorFlow.js.
 
-## Abrir el proyecto en Windows
+## Entrega final
 
-El repositorio trae los 13 archivos Parquet en `parquet/`. Solo necesitas Git y Power BI Desktop. El configurador prepara la ruta local y abre `TMDB.pbip`. No hace falta descargar los datos de OneDrive ni editar Power Query.
+| Componente | Resultado | Dónde abrirlo |
+| --- | --- | --- |
+| ETL y base relacional | Limpieza, recuperación, auditoría financiera y carga en PostgreSQL con Pentaho Data Integration. La base relacional es `tmdb_db`. | [Flujo de datos](#flujo-de-datos) |
+| Data Warehouse | `tmdb_dw` reúne 7 dimensiones, 5 tablas puente y una tabla de hechos con una fila por película. Se exportaron 13 archivos Parquet. | [Archivos Parquet](https://github.com/yoshiro-dev/TMDB-DataWarehouse-PowerBI/tree/integration/powerbi/parquet) |
+| Power BI | **57 páginas** en el informe: un índice y 56 páginas analíticas terminadas. | [Rama de integración](https://github.com/yoshiro-dev/TMDB-DataWarehouse-PowerBI/tree/integration/powerbi) · [commit de la entrega](https://github.com/yoshiro-dev/TMDB-DataWarehouse-PowerBI/commit/c06b3e859676433c7e230367b41e3ddfab102702) |
+| Machine Learning | Aplicación web local para estimar recaudación y clasificar si los ingresos superarán el presupuesto, con consulta de películas comparables. | [Predictor v2.0.1](https://github.com/yoshiro-dev/TMDB-DataWarehouse-PowerBI/tree/be955cf93c0f90770a2066b945355cb24341f928/ML_TMDB) |
 
-### Si todavía no tienes un clon
+La rama `main` sirve como punto de entrada a la documentación. Para abrir la entrega final usa la rama de integración de Power BI y el commit indicado para Machine Learning.
 
-Cierra Power BI Desktop. Ejecuta estos comandos en PowerShell o en el Símbolo del sistema (CMD). El clon abrirá la rama `main` por defecto:
+## Flujo de datos
+
+1. Pentaho limpia y recupera registros del CSV de TMDB, revisa los importes y normaliza el catálogo.
+2. PostgreSQL almacena el catálogo relacional en `tmdb_db` y lo transforma al modelo dimensional `tmdb_dw`.
+3. Power BI Desktop carga los 13 Parquet del Data Warehouse para explorar el catálogo con medidas DAX y filtros.
+4. El predictor usa su propio CSV financiero, `ML_TMDB/data/peliculas.csv`. De las **11,295 filas de origen**, el código conserva **8,748** para entrenamiento y evaluación.
+
+Fuente original de datos. [TMDB Movies Dataset en Kaggle](https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies)
+
+## Abrir el informe de Power BI en Windows
+
+Instala Git y Power BI Desktop. Cierra Power BI y ejecuta en PowerShell.
 
 ~~~powershell
-git clone https://github.com/yoshiro-dev/TMDB-DataWarehouse-PowerBI.git
+git clone --branch integration/powerbi https://github.com/yoshiro-dev/TMDB-DataWarehouse-PowerBI.git
 cd TMDB-DataWarehouse-PowerBI
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Configurar_Parquet.ps1 -RutaParquet .\parquet
 ~~~
 
-Cuando abra el informe, pulsa **Inicio → Actualizar** para cargar las 13 tablas. Si tu versión de Desktop lo requiere, habilita el formato de proyectos PBIP y PBIR.
+El configurador prepara la ruta local y abre `TMDB.pbip`. En Power BI Desktop, pulsa **Inicio → Actualizar**. Si tu versión lo requiere, habilita los formatos PBIP y PBIR.
 
-### Si ya tienes un clon
-
-Cierra Power BI Desktop y guarda tus cambios en tu rama de trabajo. Si ese clon ya tiene una ruta local configurada, sigue los pasos de «Antes de publicar cambios» para restaurar el marcador antes de cambiar de rama. Desde la raíz del clon, ejecuta:
+Si ya tienes un clon, cierra Power BI, restaura la ruta local de Parquet si la habías configurado y guarda tus cambios antes de cambiar de rama.
 
 ~~~powershell
 git fetch origin
-git switch main
-git pull --ff-only origin main
+git switch integration/powerbi
+git pull --ff-only origin integration/powerbi
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Configurar_Parquet.ps1 -RutaParquet .\parquet
 ~~~
 
-Pulsa **Inicio → Actualizar** cuando se abra el informe. `-RutaParquet .\parquet` elige los 13 archivos que vienen en el clon. Si mueves el clon o restauras el marcador de la ruta, ejecuta de nuevo el configurador con Power BI cerrado.
+### Visualizadores
 
-## Contenido del informe
+| Integrante | Páginas | Cantidad |
+| --- | --- | ---: |
+| Yoshiro | 01–12 | 12 |
+| Marco | 13–23 | 11 |
+| Paco | 24–34 | 11 |
+| Filip | 35–45 | 11 |
+| Gabo | 46–56 | 11 |
+| **Total** | **01–56** | **56** |
 
-- 57 páginas: índice + 56 páginas numeradas. 01–12 tienen gráfica y filtros reales; 13–56 están reservadas, no son visualizadores terminados.
-- Yoshiro 01–12; Marco 13–23; Paco 24–34; Filip 35–45; Gabo 46–56.
-- 13 tablas, 12 relaciones. Los catálogos filtran sus puentes, y cada puente filtra hechos en ambos sentidos. No se materializa una unión que multiplique filas de hechos; los totales DAX se calculan en el contexto de películas. Los grupos multivalor se solapan y sus subtotales no deben sumarse para reconstruir el total. Fecha y película filtran hechos en un solo sentido.
-- CAD × MCH = 7 × 8 = 56 combinaciones potenciales; no implica 56 gráficos finalizados.
-- Fecha: cohorte por año o década de estreno; no es una serie de recaudación histórica ni una predicción. Fecha desconocida usa clave 0 y valores nulos.
-- Importes en USD según la fuente, sin convertir ausencias a cero. ROI es una razón aproximada (formato %), no beneficio neto. Los datos sospechosos no fueron verificados externamente.
-- El estilo y las estructuras PBIR/BIM se adaptaron de Chinook, pero no se incluyen datos ni medidas de Chinook.
-- Si el refresco falla, comprueba la ruta local, los permisos y los tipos de los Parquet originales.
+El alcance académico se calculó con 7 dimensiones × 8 campos de medida. El informe permite explorar recaudación, presupuesto, diferencia bruta, ROI aproximado, calificaciones y popularidad, entre otros indicadores. Los filtros de fecha agrupan películas por su estreno. Cuando una película pertenece a varios géneros, países u otros grupos, sus subtotales pueden solaparse. Los importes ausentes se conservan como valores nulos.
 
-## Correccion v2
-Se agrega definition/version.json con version PBIR 2.0.0, tomado de la plantilla original de Chinook. No se cambian las paginas, las medidas ni las fuentes de datos.
+## Ejecutar el predictor financiero v2.0.1
 
-## Corrección v3 (26/11/2026)
-Esta revisión partió del proyecto que abrió en Desktop. Para abrir la versión actual, sigue los pasos del inicio del README.
-- Se agregan dos columnas descriptivas en Power Query: dim_fecha[periodo_estreno] y fact_peliculas[calidad_financiera]. Son atributos técnicos de filtro, no nuevas medidas de hechos ni dimensiones; CAD × MCH sigue siendo 7 × 8.
-- Páginas 01–12: selector Período de estreno, histórico por defecto (1888–26/11/2026 inclusive). El corte corresponde al análisis, no al momento de captura de TMDB. Para ver fechas anteriores, posteriores o desconocidas, cambiar/limpiar selector y, si hace falta, limpiar intervalo.
-- Selector Calidad financiera: las páginas 01, 02, 07, 08, 09 y 10 abren con «Sin alertas detectadas» y «Sin importes» seleccionados; el resto abre sin restricción de calidad. «Revisar» identifica casos a examinar: presupuesto <1000 o >=300 millones, ingresos <=100 o >=5 mil millones, ROI >=100 (10,000%), presupuesto igual a ingresos. Solo se evalúan valores no nulos. Las películas con importes parciales se conservan si no activan reglas. Umbrales heurísticos, no pruebas de falsedad; quitar selección para ver todos.
-- ROI mediano en gráfica y tarjeta 08, promedio original en tooltip y como medida DAX disponible. Se sigue analizando el mismo campo roi_approx.
-- Candidatas ML usa KEEPFILTERS y devuelve 0 si el contexto no contiene candidatas.
-- No se cambia ninguna clave, relación, Parquet, página pendiente 13–56 ni asignación. Se mantienen 13 tablas, 12 relaciones, 57 páginas y 21 medidas DAX.
-- Se actualizó un proyecto limpio con los 13 Parquet del clon y se verificaron sus conteos. También se probaron los botones de navegación en Power BI Desktop.
+Desde la raíz del clon, usa un directorio de trabajo separado para conservar tu proyecto de Power BI. Requiere Node.js 18 o superior. La evaluación se reprodujo con Node.js 22.16 y TensorFlow.js 4.22.
 
-## Configuración portable de Parquet (v1.0.2)
+~~~powershell
+git fetch origin feature/machine-learning
+git worktree add --detach ..\TMDB-ML-v2.0.1 be955cf93c0f90770a2066b945355cb24341f928
+cd ..\TMDB-ML-v2.0.1\ML_TMDB
+npm ci
+npm run check
+npm run evaluate
+npm start
+~~~
 
-Si prefieres usar los Parquet de OneDrive, sincroniza la carpeta compartida del Equipo Huitlacoche y marca `parquet` como «Mantener siempre en este dispositivo». Mantén un clon de Git por integrante.
+Abre [http://localhost:3000](http://localhost:3000). El paquete incluye el modelo entrenado, su configuración de normalización y los pesos. Puedes hacer predicciones sin reentrenar ni iniciar PostgreSQL o Power BI.
+
+La red recibe **24 variables** y tiene **194 neuronas densas**. Sus dos capas compartidas tienen 96 y 48 neuronas. Cada rama tiene 24 neuronas ocultas y una de salida. La salida lineal estima recaudación y la sigmoide puntúa si los ingresos superarán el presupuesto. La puntuación carece de calibración probabilística y el criterio financiero se basa en la diferencia bruta entre recaudación y presupuesto.
+
+En **1,750 películas de prueba**, el predictor obtuvo **71.14 % de exactitud**, **61.66 % de exactitud balanceada** y **80.55 % de F1** para la clase positiva. La referencia que siempre predice la clase positiva obtuvo 68.86 % de exactitud y 81.56 % de F1. La partición fue aleatoria. [Auditoría del predictor](https://github.com/yoshiro-dev/TMDB-DataWarehouse-PowerBI/blob/be955cf93c0f90770a2066b945355cb24341f928/ML_TMDB/AUDITORIA.md)
+
+## Configuración personalizada de Parquet
+
+Si usas una copia de los Parquet en OneDrive, sincroniza la carpeta compartida del Equipo Huitlacoche y marca `parquet` como «Mantener siempre en este dispositivo». Mantén un clon de Git por integrante.
 
 La estructura recomendada no depende del nombre del usuario de Windows:
 
@@ -109,5 +129,3 @@ git diff
 ~~~
 
 El modo `-Restaurar` conserva las demás ediciones del modelo. Ejecuta `-VerificarRepositorio` antes de hacer el commit para comprobar que `RutaParquet` usa el marcador neutro.
-
-No uses `git add .`: agrega únicamente los archivos de tu tarea. El configurador no modifica los Parquet, no toca `MachineLearning` y no requiere reejecutar Pentaho ni PostgreSQL.
